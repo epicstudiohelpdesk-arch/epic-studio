@@ -59,14 +59,10 @@ export default function PromoVideoModal({
       clearReplayTimer();
       if (videoRef.current) {
         videoRef.current.pause();
+        videoRef.current.currentTime = 0;
       }
       closeTimerRef.current = window.setTimeout(() => {
         setRendered(false);
-        if (videoRef.current) {
-          videoRef.current.currentTime = 0;
-          videoRef.current.removeAttribute("src");
-          videoRef.current.load();
-        }
       }, 360);
     }
 
@@ -77,12 +73,14 @@ export default function PromoVideoModal({
     };
   }, [open, clearReplayTimer]);
 
-  // Attach source and play when visible.
+  // Attach source and start loading/playing as soon as modal opens.
   useEffect(() => {
-    if (!visible || !videoRef.current) return;
+    if (!open || !videoRef.current) return;
     const video = videoRef.current;
-    if (!video.getAttribute("src")) {
+    if (video.dataset.loadedSrc !== videoSrc) {
       video.src = videoSrc;
+      video.dataset.loadedSrc = videoSrc;
+      video.preload = "auto";
       video.load();
     }
     const playPromise = video.play();
@@ -91,7 +89,7 @@ export default function PromoVideoModal({
         // Autoplay may be blocked in some contexts.
       });
     }
-  }, [visible, videoSrc]);
+  }, [open, videoSrc]);
 
   // Repeat playback with a 2s gap after the video ends.
   useEffect(() => {
@@ -213,7 +211,8 @@ export default function PromoVideoModal({
               ref={videoRef}
               className="promo-modal-video"
               playsInline
-              preload="metadata"
+              autoPlay
+              preload="auto"
             />
           </div>
         </div>

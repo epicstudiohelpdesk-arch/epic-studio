@@ -45,6 +45,21 @@ export default function HeroSection() {
   >("phone-entering");
   const [isDesktop, setIsDesktop] = useState(false);
   const [isPromoOpen, setIsPromoOpen] = useState(false);
+  const promoVideoPreloadedRef = useRef(false);
+  const promoVideoSrc =
+    "/assets/promo-video/EPIC%20STUDIO%20%E2%80%94%20Full-Spectrum%20Tech%20%26%20Campaign%20Agency%203.mp4";
+
+  const preloadPromoVideo = () => {
+    if (promoVideoPreloadedRef.current || typeof document === "undefined") return;
+    promoVideoPreloadedRef.current = true;
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "video";
+    link.href = promoVideoSrc;
+    // @ts-expect-error - fetchPriority is supported in modern browsers
+    link.fetchPriority = "high";
+    document.head.appendChild(link);
+  };
 
   useEffect(() => {
     const checkDesktop = () => {
@@ -1207,8 +1222,12 @@ export default function HeroSection() {
           className="play-button"
           href="#"
           aria-label="Play promo video"
+          onMouseEnter={preloadPromoVideo}
+          onFocus={preloadPromoVideo}
+          onPointerDown={preloadPromoVideo}
           onClick={(e) => {
             e.preventDefault();
+            preloadPromoVideo();
             setIsPromoOpen(true);
           }}
         >
@@ -1264,7 +1283,7 @@ export default function HeroSection() {
       <PromoVideoModal
         open={isPromoOpen}
         onClose={() => setIsPromoOpen(false)}
-        videoSrc="/assets/promo-video/EPIC%20STUDIO%20%E2%80%94%20Full-Spectrum%20Tech%20%26%20Campaign%20Agency%203.mp4"
+        videoSrc={promoVideoSrc}
         title="Full-Spectrum Tech & Campaign Agency"
       />
     </div>
