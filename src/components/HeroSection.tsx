@@ -601,8 +601,7 @@ export default function HeroSection() {
                 e.currentTarget.src = "/assets/person.png";
               }}
               alt="EPIC STUDIO Creative Director & Lead Product Architect"
-              fetchPriority="high"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
 
@@ -709,7 +708,7 @@ export default function HeroSection() {
                 }}
                 alt="Website design project showcase"
                 className="browser-mockup-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -752,7 +751,7 @@ export default function HeroSection() {
                 }}
                 alt="Website design background preview"
                 className="browser-mockup-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -795,7 +794,7 @@ export default function HeroSection() {
                 }}
                 alt="Website design showcase preview"
                 className="browser-mockup-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -922,7 +921,7 @@ export default function HeroSection() {
               src="/assets/android_desk.webp"
               alt="Android Platform"
               className="hero-android-badge-img desktop-only-badge"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             {/* Mobile Curved Badge */}

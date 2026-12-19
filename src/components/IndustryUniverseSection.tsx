@@ -93,7 +93,7 @@ export default function IndustryUniverseSection() {
   // Gentle auto-rotation until user interacts; only while the section is on
   // screen so scrolling away or hiding the tab stops all its work.
   const [interacted, setInteracted] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = sectionRef.current;

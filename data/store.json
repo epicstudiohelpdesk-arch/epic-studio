@@ -2791,6 +2791,14 @@
       "path": "/",
       "referrer": "http://localhost:3001/",
       "createdAt": "2026-12-19T16:53:16.808Z"
+    },
+    {
+      "id": "e9ae2523-72fe-46ae-a56b-870a3be2bfe1",
+      "ip": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "path": "/",
+      "referrer": "http://127.0.0.1:3001/",
+      "createdAt": "2026-12-19T17:31:55.154Z"
     }
   ],
   "forms": [

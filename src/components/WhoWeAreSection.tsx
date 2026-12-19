@@ -1,34 +1,75 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import AshokaChakra from "./AshokaChakra";
 import WaterSpreadDesign from "./WaterSpreadDesign";
 
-export default function WhoWeAreSection() {
-  const [currentStat, setCurrentStat] = useState<number>(0);
-  const targetStat = 250;
+function StatCounter({ target }: { target: number }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement | null>(null);
 
-  // Stat Counter Animation
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
     let frameId: number;
-    let start: number | null = null;
-    const duration = 1800;
+    let started = false;
 
-    const animate = (timestamp: number) => {
-      if (!start) start = timestamp;
-      const progress = Math.min((timestamp - start) / duration, 1);
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      setCurrentStat(Math.floor(eased * targetStat));
+    const runAnimation = () => {
+      if (started) return;
+      started = true;
+      let start: number | null = null;
+      let lastVal = -1;
+      const duration = 1800;
 
-      if (progress < 1) {
-        frameId = requestAnimationFrame(animate);
-      }
+      const animate = (timestamp: number) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const nextVal = Math.floor(eased * target);
+        if (nextVal !== lastVal) {
+          lastVal = nextVal;
+          setCount(nextVal);
+        }
+        if (progress < 1) {
+          frameId = requestAnimationFrame(animate);
+        }
+      };
+
+      frameId = requestAnimationFrame(animate);
     };
 
-    frameId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frameId);
-  }, []);
+    if (typeof IntersectionObserver === "undefined") {
+      runAnimation();
+      return () => cancelAnimationFrame(frameId);
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          runAnimation();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "100px" }
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frameId);
+    };
+  }, [target]);
+
+  return (
+    <span ref={ref} className="who-classic-scale-num">
+      {count}
+    </span>
+  );
+}
+
+export default function WhoWeAreSection() {
 
   return (
     <section className="who-classic-section" id="who-we-are" aria-labelledby="who-we-are-title">
@@ -105,7 +146,7 @@ export default function WhoWeAreSection() {
               </div>
 
               <div className="who-classic-scale-number-wrap">
-                <span className="who-classic-scale-num">{currentStat}</span>
+                <StatCounter target={250} />
                 <span className="who-classic-scale-plus">+</span>
               </div>
               <span className="who-classic-scale-label">Enterprise Platforms &amp; AI Systems Deployed Globally</span>

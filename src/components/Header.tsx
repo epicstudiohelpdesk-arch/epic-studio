@@ -1580,22 +1580,26 @@ function Header() {
 
 
       {/* Cmd+K Search Modal */}
-      <SearchModal
-        isOpen={searchModalOpen}
-        onClose={() => setSearchModalOpen(false)}
-        onSelectAction={(action) => {
-          setSearchModalOpen(false);
-          if (action === "consultation" || action === "start" || action === "proposal") {
-            router.push("/contact");
-          }
-        }}
-      />
+      {searchModalOpen && (
+        <SearchModal
+          isOpen={searchModalOpen}
+          onClose={() => setSearchModalOpen(false)}
+          onSelectAction={(action) => {
+            setSearchModalOpen(false);
+            if (action === "consultation" || action === "start" || action === "proposal") {
+              router.push("/contact");
+            }
+          }}
+        />
+      )}
 
       {/* Expert Consultation Page Modal */}
-      <ExpertModal
-        isOpen={expertModalOpen}
-        onClose={() => setExpertModalOpen(false)}
-      />
+      {expertModalOpen && (
+        <ExpertModal
+          isOpen={expertModalOpen}
+          onClose={() => setExpertModalOpen(false)}
+        />
+      )}
     </>
   );
 }
