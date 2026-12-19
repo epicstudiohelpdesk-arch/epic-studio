@@ -15,8 +15,10 @@ const CloudLivePreview = dynamic(() => import("./LivePreviews").then((m) => m.Cl
 const GrowthLivePreview = dynamic(() => import("./LivePreviews").then((m) => m.GrowthLivePreview));
 const MobileLivePreview = dynamic(() => import("./LivePreviews").then((m) => m.MobileLivePreview));
 const LabsLivePreview = dynamic(() => import("./LivePreviews").then((m) => m.LabsLivePreview));
-const RopeLantern = dynamic(() => import("./RopeLantern"), { ssr: false });
-const HeaderLightStrip = dynamic(() => import("./HeaderLightStrip"), { ssr: false });
+import { DIWALI_DECOR_ENABLED } from "@/components/diwali-decor/config";
+
+const RopeLantern = dynamic(() => import("@/components/diwali-decor/RopeLantern"), { ssr: false });
+const HeaderLightStrip = dynamic(() => import("@/components/diwali-decor/HeaderLightStrip"), { ssr: false });
 
 interface DivisionItem {
   name: string;
@@ -787,7 +789,7 @@ function Header() {
   return (
     <>
       {/* Independent Free-Hanging Rope Lantern (Anchored to Viewport Ceiling, Completely Detached from Navbar) */}
-      {isDesktopScreen && (
+      {DIWALI_DECOR_ENABLED && isDesktopScreen && (
         <div
           className="independent-rope-lantern-host"
           style={{
@@ -834,7 +836,7 @@ function Header() {
             </Link>
 
             {/* Festive Hanging Fairy Light Strip positioned right beside the brand textual (Hero section only on tablet & desktop) */}
-            {pathname === "/" && isDesktopScreen && (
+            {DIWALI_DECOR_ENABLED && pathname === "/" && isDesktopScreen && (
               <div className="hidden md:block">
                 <HeaderLightStrip isScrolled={isScrolled} />
               </div>
