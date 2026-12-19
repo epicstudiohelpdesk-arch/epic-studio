@@ -4619,7 +4619,7 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
 
 /* Outside Border (Phone Container + Screen Image BG) */
 .outside-border {
-  background-image: url("/assets/phone.png");
+  background-image: url("/assets/phone.webp");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -10831,6 +10831,32 @@ html.is-resizing *::after {
   .ppl-ios-glass {
     backdrop-filter: blur(8px) saturate(140%) !important;
     -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  }
+
+  .wim-expanded-overlay {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+
+  /* 4b. Release permanent desktop hero act-flip GPU layers on mobile */
+  .hero-copy h1,
+  .hero-outline,
+  .hero-action-desc,
+  .hero-person-stage,
+  .hero-icons,
+  .hero-bg-typography,
+  .hero-bg-typography-outline,
+  .hero-mobile-features,
+  .hero-website-features,
+  .hero-social-platforms,
+  .hero-social-linesidebar,
+  .hero-phone-stage,
+  .hero-phone-mockup,
+  .hero-ios-badge,
+  .hero-android-badge,
+  .hero-browser-stage,
+  .hero-center-stage {
+    will-change: auto !important;
   }
 
   /* 5. Reduce massive Gaussian blur fill-rate in footer */

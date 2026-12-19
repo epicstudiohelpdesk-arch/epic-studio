@@ -108,6 +108,10 @@
     display: none;
   }
 
+  .mono-strip-marquee-col {
+    width: 100%;
+  }
+
   .mono-brand-icon {
     font-size: 30px;
   }

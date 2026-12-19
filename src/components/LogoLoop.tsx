@@ -34,7 +34,7 @@ interface LogoLoopProps {
   style?: React.CSSProperties;
 }
 
-const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, COPY_HEADROOM: 2 };
+const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, MAX_COPIES: 6, COPY_HEADROOM: 2, MIN_VALID_SEQ_SIZE: 32 };
 
 const toCssLength = (value?: string | number) =>
   typeof value === "number" ? `${value}px` : (value ?? undefined);
@@ -122,6 +122,16 @@ const useAnimationLoop = (
 
     const container = track.parentElement;
     if (!container) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      track.style.transform = "translate3d(0, 0, 0)";
+      return;
+    }
 
     const seqSize = isVertical ? seqHeight : seqWidth;
 
@@ -269,16 +279,16 @@ export const LogoLoop = memo(
           if (containerRef.current.style.height !== `${targetHeight}px`)
             containerRef.current.style.height = `${targetHeight}px`;
         }
-        if (sequenceHeight > 0) {
+        if (sequenceHeight >= ANIMATION_CONFIG.MIN_VALID_SEQ_SIZE) {
           setSeqHeight(Math.ceil(sequenceHeight));
           const viewport = containerRef.current?.clientHeight ?? parentHeight ?? sequenceHeight;
           const copiesNeeded = Math.ceil(viewport / sequenceHeight) + ANIMATION_CONFIG.COPY_HEADROOM;
-          setCopyCount(Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded));
+          setCopyCount(Math.min(ANIMATION_CONFIG.MAX_COPIES, Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded)));
         }
-      } else if (sequenceWidth > 0) {
+      } else if (sequenceWidth >= ANIMATION_CONFIG.MIN_VALID_SEQ_SIZE) {
         setSeqWidth(Math.ceil(sequenceWidth));
         const copiesNeeded = Math.ceil(containerWidth / sequenceWidth) + ANIMATION_CONFIG.COPY_HEADROOM;
-        setCopyCount(Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded));
+        setCopyCount(Math.min(ANIMATION_CONFIG.MAX_COPIES, Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded)));
       }
     }, [isVertical]);
 

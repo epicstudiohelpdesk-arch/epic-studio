@@ -111,8 +111,10 @@ export default function HeroSection() {
     return () => window.removeEventListener("resize", checkDesktop);
   }, []);
 
-  // Immediate preloading & background GPU decode of all hero acts assets to eliminate lagging and late loading
+  // Immediate preloading & background GPU decode of all hero acts assets (desktop only, stage hidden on mobile)
   useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth <= 768) return;
+
     const heroAssets = [
       "/assets/mid.webp",
       "/assets/orange-screen.webp",
@@ -124,7 +126,7 @@ export default function HeroSection() {
       "/assets/facebookmock.webp",
       "/assets/keyboard-asset.webp",
       "/assets/person.webp",
-      "/assets/phone.png",
+      "/assets/phone.webp",
     ];
 
     heroAssets.forEach((src) => {

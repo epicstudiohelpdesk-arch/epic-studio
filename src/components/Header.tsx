@@ -815,14 +815,14 @@ function Header() {
             <Link className="brand" href="/" aria-label="EPIC STUDIO home">
               <span className="brand-logo" aria-hidden="true">
                 <img
-                  src="/brand_logo/dark.png"
+                  src="/brand_logo/dark.webp"
                   alt="EPIC STUDIO Logo"
                   className="brand-logo-img brand-logo-dark"
                   width={60}
                   height={60}
                 />
                 <img
-                  src="/brand_logo/light.png"
+                  src="/brand_logo/light.webp"
                   alt="EPIC STUDIO Logo"
                   className="brand-logo-img brand-logo-light"
                   width={60}

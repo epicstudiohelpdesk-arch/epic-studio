@@ -53,19 +53,20 @@ const enterpriseStack: TechBrand[] = [
   { name: "Supabase", icon: <SiSupabase />, url: "https://supabase.com" },
 ];
 
-export default function TechStackStrip() {
-  const logos: LogoItem[] = enterpriseStack.map((item) => ({
-    title: item.name,
-    href: item.url,
-    node: (
-      <span className="mono-brand-item">
-        <span className="mono-brand-icon" aria-hidden="true">
-          {item.icon}
-        </span>
-        <span className="mono-brand-name">{item.name}</span>
+const logos: LogoItem[] = enterpriseStack.map((item) => ({
+  title: item.name,
+  href: item.url,
+  node: (
+    <span className="mono-brand-item">
+      <span className="mono-brand-icon" aria-hidden="true">
+        {item.icon}
       </span>
-    ),
-  }));
+      <span className="mono-brand-name">{item.name}</span>
+    </span>
+  ),
+}));
+
+export default function TechStackStrip() {
 
   return (
     <div className="mono-strip-wrapper" aria-label="Technology Stack and Infrastructure Ecosystem">
