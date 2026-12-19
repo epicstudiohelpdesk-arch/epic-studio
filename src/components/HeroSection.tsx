@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import LineSidebar from "@/components/LineSidebar";
 import DiwaliFireworks from "@/components/DiwaliFireworks";
 import HeroDiyaDuo from "@/components/HeroDiyaDuo";
+import PromoVideoModal from "@/components/PromoVideoModal";
 
 const stats = [
   ["500", "+", "Happy client"],
@@ -43,6 +44,7 @@ export default function HeroSection() {
     | "resetting"
   >("phone-entering");
   const [isDesktop, setIsDesktop] = useState(false);
+  const [isPromoOpen, setIsPromoOpen] = useState(false);
 
   useEffect(() => {
     const checkDesktop = () => {
@@ -1201,7 +1203,15 @@ export default function HeroSection() {
 
 
 
-        <a className="play-button" href="#" aria-label="Play video">
+        <a
+          className="play-button"
+          href="#"
+          aria-label="Play promo video"
+          onClick={(e) => {
+            e.preventDefault();
+            setIsPromoOpen(true);
+          }}
+        >
           <span className="play-core" aria-hidden="true">
             <i />
           </span>
@@ -1250,6 +1260,13 @@ export default function HeroSection() {
 
       {/* 2 Festive Animated & Glowing Diyas on the Marquee (Visible on desktop/tablet, hidden on mobile via hero-diya-duo.css) */}
       {isDesktop && <HeroDiyaDuo />}
+
+      <PromoVideoModal
+        open={isPromoOpen}
+        onClose={() => setIsPromoOpen(false)}
+        videoSrc="/assets/promo-video/EPIC%20STUDIO%20%E2%80%94%20Full-Spectrum%20Tech%20%26%20Campaign%20Agency%203.mp4"
+        title="Full-Spectrum Tech & Campaign Agency"
+      />
     </div>
   );
 }
