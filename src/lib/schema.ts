@@ -35,6 +35,8 @@ export function organizationNode() {
     ],
     url: SITE.url,
     priceRange: "$$$",
+    currenciesAccepted: "INR, USD, GBP, EUR, SGD, AED",
+    paymentAccepted: "UPI, NEFT, RTGS, Wire Transfer, Credit Card",
     geo: {
       "@type": "GeoCoordinates",
       latitude: 22.3654,
@@ -87,6 +89,15 @@ export function organizationNode() {
     },
     hasMap: SITE.mapUrl,
     areaServed: [
+      {
+        "@type": "Country",
+        name: "India",
+      },
+      ...SITE.indiaHubs.map((city) => ({
+        "@type": "City",
+        name: city,
+        containedInPlace: { "@type": "Country", name: "India" },
+      })),
       {
         "@type": "Place",
         name: "Worldwide",
@@ -151,7 +162,7 @@ export function websiteNode() {
     ],
     description: SITE.shortDescription,
     publisher: organizationRef,
-    inLanguage: "en",
+    inLanguage: ["en-IN", "en"],
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -211,7 +222,7 @@ export function webPageNode(opts: {
     isPartOf: websiteRef,
     about: organizationRef,
     breadcrumb: { "@id": `${url}#breadcrumb` },
-    inLanguage: "en",
+    inLanguage: "en-IN",
     dateModified: opts.dateModified ?? CONTENT_UPDATED_ISO,
     ...(opts.mainEntityId ? { mainEntity: { "@id": opts.mainEntityId } } : {}),
     primaryImageOfPage: {

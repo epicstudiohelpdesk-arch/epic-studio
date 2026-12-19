@@ -61,9 +61,31 @@ export const SITE = {
     "Mumbai",
     "Bengaluru",
     "New Delhi",
+    "Delhi NCR",
+    "Hyderabad",
+    "Chennai",
+    "Pune",
+    "Ahmedabad",
     "San Francisco",
     "London",
     "Singapore",
+  ],
+  /** Pan-India delivery cities & tech hubs for structured areaServed coverage. */
+  indiaHubs: [
+    "Kolkata",
+    "Mumbai",
+    "Bengaluru",
+    "New Delhi",
+    "Delhi NCR",
+    "Hyderabad",
+    "Chennai",
+    "Pune",
+    "Ahmedabad",
+    "Noida",
+    "Gurugram",
+    "Jaipur",
+    "Kochi",
+    "Chandigarh",
   ],
   languages: ["English", "Hindi"],
   logo: "/icon-512.png",
@@ -93,7 +115,12 @@ export const SITE = {
     "Large language model integration",
     "UI/UX and web design systems",
     "Website design and development",
+    "Website development in India",
+    "Web design agency India",
     "Full-stack web application development",
+    "Next.js and React development",
+    "E-commerce and SaaS platform engineering",
+    "Enterprise AI agents and RAG systems",
     "Brand identity systems",
     "Creative technology agency",
     "Digital product engineering",
@@ -125,7 +152,7 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 /** Stable content date used for dateModified. Update when copy changes. */
-export const CONTENT_UPDATED = "2026-10-23";
+export const CONTENT_UPDATED = "2026-12-19";
 export const CONTENT_UPDATED_ISO = `${CONTENT_UPDATED}T09:00:00+05:30`;
 
 export function absoluteUrl(path = "/"): string {

@@ -2,6 +2,7 @@ import { SERVICES } from "@/lib/services";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { REGIONS } from "@/lib/regions";
 import { COMPANY_FAQS } from "@/lib/faqs";
+import { GUIDES } from "@/lib/guides";
 import { SITE, CONTENT_UPDATED } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -24,7 +25,7 @@ export function GET() {
     "",
     `## Entity`,
     "",
-    `${SITE.name} is a multidisciplinary technology and design studio founded in ${SITE.foundingDate}. Its engineering base is in Kolkata, West Bengal, India, with published client hubs in Mumbai, Bengaluru, San Francisco, London and Singapore. The studio serves clients across the Americas, Europe and APAC.`,
+    `${SITE.name} is a multidisciplinary technology and design studio founded in ${SITE.foundingDate}. Its engineering base is in Kolkata, West Bengal, India, with pan-India delivery across ${SITE.indiaHubs.join(", ")} and international hubs in San Francisco, London and Singapore. The studio serves clients across India, the Americas, Europe and APAC.`,
     "",
     `Contact: ${SITE.email}. Phone: ${SITE.phones[0].replace(/-/g, " ")}. Website: ${SITE.url}.`,
     "Instagram: https://www.instagram.com/epic_studio.2024",
@@ -108,6 +109,24 @@ export function GET() {
       "",
       "Evidence note: outcome metrics are studio-reported and not independently audited.",
       ""
+    );
+  }
+
+  blocks.push("## India Engineering & Pricing Guides", "");
+
+  for (const guide of GUIDES) {
+    blocks.push(
+      `### ${guide.title}`,
+      "",
+      guide.tldr,
+      "",
+      `Page: ${SITE.url}/insights/${guide.slug}`,
+      "",
+      ...guide.faqs.flatMap((faq) => [
+        `Q: ${faq.question}`,
+        `A: ${faq.answer}`,
+        "",
+      ])
     );
   }
 

@@ -16,7 +16,7 @@ import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { SERVICES } from "@/lib/services";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_URL } from "@/lib/site";
 import {
   breadcrumbNode,
   schemaGraph,
@@ -27,10 +27,17 @@ import {
 import DeferredHomeModals from "@/components/DeferredHomeModals";
 
 export const metadata: Metadata = buildMetadata({
-  title: "EPIC STUDIO — Software, Mobile Apps & AI Design Studio",
+  title: "EPIC STUDIO India — Website Design, Apps & AI Agency",
   description:
-    "EPIC STUDIO is a senior-only technology and design studio building enterprise software, mobile apps, AI automation, design systems, GovTech platforms and brand video.",
+    "EPIC STUDIO (epic-studio.in) is a senior-only website design, software, mobile app, and AI automation agency serving businesses across India.",
   path: "/",
+  locale: "en_IN",
+  geoRegion: "IN",
+  geoPlacename: "India",
+  languages: {
+    "en-IN": SITE_URL,
+    "x-default": SITE_URL,
+  },
 });
 
 const crumbs = [{ name: "Home", path: "/" }];

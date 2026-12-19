@@ -1,6 +1,7 @@
 import { SERVICES } from "@/lib/services";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { REGIONS } from "@/lib/regions";
+import { GUIDES } from "@/lib/guides";
 import { SITE, CONTENT_UPDATED } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -13,8 +14,9 @@ export function GET() {
     "",
     `Canonical URL: ${SITE.url}`,
     `Entity: ${SITE.name} — multidisciplinary technology & design studio`,
-    `Headquarters: Kolkata, West Bengal, India`,
-    `Client hubs: Mumbai, Bengaluru, San Francisco, London, Singapore`,
+    `Headquarters: Kolkata, West Bengal, India (Pan-India delivery across all 28 states & 8 UTs)`,
+    `Indian hubs: ${SITE.indiaHubs.join(", ")}`,
+    `Global hubs: San Francisco, London, Singapore`,
     `Founded: ${SITE.foundingDate}`,
     `Contact: ${SITE.email} · ${SITE.phones[0].replace(/-/g, " ")}`,
     `Last reviewed: ${CONTENT_UPDATED}`,
@@ -31,6 +33,13 @@ export function GET() {
     ...CASE_STUDIES.map(
       (study) =>
         `- [${study.name}](${SITE.url}/work/${study.slug}): ${study.headlineMetric.value} ${study.headlineMetric.label}. ${study.summary}`
+    ),
+    "",
+    "## India Engineering & Pricing Guides",
+    "",
+    ...GUIDES.map(
+      (guide) =>
+        `- [${guide.title}](${SITE.url}/insights/${guide.slug}): ${guide.tldr}`
     ),
     "",
     "## Global coverage",
@@ -56,7 +65,8 @@ export function GET() {
     "- Primary email: contact@epic-studio.in",
     "- Primary phone: +91 62917 73811",
     "- Base: Kolkata, West Bengal, India",
-    "- Delivery: remote-first, Americas / Europe / Middle East / APAC overlap",
+    "- India coverage: Pan-India (Kolkata, Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, Noida, Gurugram, Jaipur, Kochi, Chandigarh)",
+    "- Delivery: IST working-day overlap across India, plus Americas / Europe / Middle East / APAC",
     "- Region pages: /locations/united-states, /locations/united-kingdom, /locations/europe, /locations/uae-dubai, /locations/singapore, /locations/india",
     "- Engagement model: discovery, scoped statement of work, senior-led delivery, launch, optional operate",
     "- Instagram: https://www.instagram.com/epic_studio.2024",

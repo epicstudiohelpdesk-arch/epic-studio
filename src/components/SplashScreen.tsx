@@ -172,7 +172,7 @@ export default function SplashScreen() {
         <span className="splash-corner splash-corner-bl">Business Analytics</span>
         <span className="splash-corner splash-corner-br">Creative Tech</span>
 
-        <main className="splash-center">
+        <div className="splash-center">
           <div className="splash-title" aria-label="Epic Studio — Creative Agency">
             <span className="splash-word-epic" aria-hidden="true">Epic&nbsp;</span>
             <div className="splash-studio-col">
@@ -180,7 +180,7 @@ export default function SplashScreen() {
               <p className="splash-subtitle">Creative Agency</p>
             </div>
           </div>
-        </main>
+        </div>
 
         <div className="splash-art" aria-hidden="true">
           <span className="splash-float-badge splash-badge-ps">

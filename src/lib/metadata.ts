@@ -43,7 +43,8 @@ export function buildMetadata(opts: MetaOptions): Metadata {
       type: opts.type ?? "website",
       url,
       siteName: SITE.name,
-      locale: opts.locale ?? "en_US",
+      locale: opts.locale ?? "en_IN",
+      alternateLocale: ["en_US", "en_GB"],
       title: fullTitle,
       description: opts.description,
       images: [
@@ -77,9 +78,11 @@ export function buildMetadata(opts: MetaOptions): Metadata {
       },
     },
     other: {
-      "content-language": "en",
-      "geo.region": opts.geoRegion ?? "IN-WB",
-      "geo.placename": opts.geoPlacename ?? "Kolkata",
+      "content-language": "en-IN",
+      "geo.region": opts.geoRegion ?? "IN",
+      "geo.placename": opts.geoPlacename ?? "India",
+      "geo.position": "22.3654;88.4325",
+      ICBM: "22.3654, 88.4325",
     },
     metadataBase: new URL(SITE_URL),
   };

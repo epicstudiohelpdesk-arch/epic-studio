@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/services";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { REGIONS } from "@/lib/regions";
+import { GUIDES } from "@/lib/guides";
 import { SITE_URL, CONTENT_UPDATED_ISO } from "@/lib/site";
 
 /**
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/faq`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/locations`, lastModified, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/insights`, lastModified, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/domains`, lastModified, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "monthly", priority: 0.5 },
@@ -45,5 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...caseRoutes, ...regionRoutes];
+  const guideRoutes: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
+    url: `${SITE_URL}/insights/${guide.slug}`,
+    lastModified: new Date(`${guide.updated}T09:00:00+05:30`),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...caseRoutes, ...regionRoutes, ...guideRoutes];
 }
