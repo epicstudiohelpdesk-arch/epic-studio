@@ -111,31 +111,41 @@ export default function HeroSection() {
     return () => window.removeEventListener("resize", checkDesktop);
   }, []);
 
-  // Immediate preloading & background GPU decode of all hero acts assets (desktop only, stage hidden on mobile)
+  // Preload & background GPU decode of hero act assets so every act (including Creative Agency on mobile) renders instantly.
+  // On mobile, defer slightly after initial mount so FCP/LCP is unblocked while still finishing well before Act 2 (~4.8s).
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth <= 768) return;
+    const preloadActs = () => {
+      const heroAssets = [
+        "/assets/mid.webp",
+        "/assets/orange-screen.webp",
+        "/assets/ios-logo-clean.webp",
+        "/assets/android-logo-clean.webp",
+        "/assets/3rdmockup.webp",
+        "/assets/2ndmockup.webp",
+        "/assets/pets.webp",
+        "/assets/facebookmock.webp",
+        "/assets/keyboard-asset.webp",
+        "/assets/person.webp",
+        "/assets/phone.webp",
+      ];
 
-    const heroAssets = [
-      "/assets/mid.webp",
-      "/assets/orange-screen.webp",
-      "/assets/ios-logo-clean.webp",
-      "/assets/android-logo-clean.webp",
-      "/assets/3rdmockup.webp",
-      "/assets/2ndmockup.webp",
-      "/assets/pets.webp",
-      "/assets/facebookmock.webp",
-      "/assets/keyboard-asset.webp",
-      "/assets/person.webp",
-      "/assets/phone.webp",
-    ];
+      heroAssets.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+        if ("decode" in img) {
+          img.decode().catch(() => {});
+        }
+      });
+    };
 
-    heroAssets.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-      if ("decode" in img) {
-        img.decode().catch(() => {});
-      }
-    });
+    const isMobileViewport = typeof window !== "undefined" && window.innerWidth <= 768;
+    if (!isMobileViewport) {
+      preloadActs();
+      return;
+    }
+
+    const timer = setTimeout(preloadActs, 1000);
+    return () => clearTimeout(timer);
   }, []);
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -601,7 +611,8 @@ export default function HeroSection() {
                 e.currentTarget.src = "/assets/person.png";
               }}
               alt="EPIC STUDIO Creative Director & Lead Product Architect"
-              loading="lazy"
+              fetchPriority="high"
+              loading="eager"
               decoding="async"
             />
 
@@ -708,7 +719,7 @@ export default function HeroSection() {
                 }}
                 alt="Website design project showcase"
                 className="browser-mockup-img"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
@@ -751,7 +762,7 @@ export default function HeroSection() {
                 }}
                 alt="Website design background preview"
                 className="browser-mockup-img"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
@@ -794,7 +805,7 @@ export default function HeroSection() {
                 }}
                 alt="Website design showcase preview"
                 className="browser-mockup-img"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
