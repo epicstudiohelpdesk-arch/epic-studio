@@ -7,6 +7,10 @@
   font-display: swap;
 }
 
+html:not([data-splash-active="true"]) .splash-overlay {
+  display: none !important;
+}
+
 .splash-overlay {
   --pointer-x: 0px;
   --pointer-y: 0px;
@@ -68,7 +72,7 @@
 }
 
 .splash-overlay.is-exiting .splash-curtain {
-  transition: transform 1050ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 520ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .splash-overlay.is-exiting .splash-curtain-left {
@@ -411,7 +415,11 @@
 }
 
 @media (max-width: 600px) {
-  .splash-overlay {
+  html:not([data-splash-active="true"]) .splash-overlay {
+  display: none !important;
+}
+
+.splash-overlay {
     --splash-grid: 48px;
   }
 

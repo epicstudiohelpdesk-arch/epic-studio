@@ -17,12 +17,14 @@ export default function AutoContactDrawer() {
   const periodicTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const triggerDrawer = useCallback(() => {
-    // Strictly prevent contact drawer from appearing while Diwali modal is open/visible
+    // Strictly prevent contact drawer from appearing while Diwali or promo video modal is open/visible
     if (typeof document !== "undefined") {
-      const isDiwaliOpen =
+      const isBlockingModalOpen =
         !!document.querySelector(".converge-dropdown-page") ||
-        document.body.classList.contains("converge-page-open");
-      if (isDiwaliOpen) {
+        document.body.classList.contains("converge-page-open") ||
+        !!document.querySelector(".promo-modal-root.is-visible") ||
+        document.body.classList.contains("promo-modal-open");
+      if (isBlockingModalOpen) {
         return;
       }
     }
@@ -60,15 +62,17 @@ export default function AutoContactDrawer() {
           : defaultInterval);
 
       periodicTimerRef.current = setTimeout(() => {
-        const isDoorsOpen =
+        const isBlockingModalOpen =
           typeof document !== "undefined" &&
           (!!document.querySelector(".converge-modal-stage") ||
            !!document.querySelector(".converge-dropdown-page") ||
-           document.body.classList.contains("converge-page-open"));
+           document.body.classList.contains("converge-page-open") ||
+           !!document.querySelector(".promo-modal-root.is-visible") ||
+           document.body.classList.contains("promo-modal-open"));
         const isHidden =
           typeof document !== "undefined" && document.visibilityState === "hidden";
 
-        if (!isOpenRef.current && !isDoorsOpen && !isHidden) {
+        if (!isOpenRef.current && !isBlockingModalOpen && !isHidden) {
           triggerDrawer();
         } else {
           // If modal is already open, doors active, or tab hidden, check again after short interval
@@ -108,23 +112,44 @@ export default function AutoContactDrawer() {
         return;
       }
       if (typeof document !== "undefined") {
-        const isDiwaliOpen =
+        const isBlockingModalOpen =
           !!document.querySelector(".converge-dropdown-page") ||
-          document.body.classList.contains("converge-page-open");
-        if (isDiwaliOpen) return;
+          document.body.classList.contains("converge-page-open") ||
+          !!document.querySelector(".promo-modal-root.is-visible") ||
+          document.body.classList.contains("promo-modal-open");
+        if (isBlockingModalOpen) return;
       }
       if (initialTriggerRef.current) return;
       initialTriggerRef.current = true;
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
-        const isDiwaliOpen =
+        const isBlockingModalOpen =
           typeof document !== "undefined" &&
           (!!document.querySelector(".converge-dropdown-page") ||
-           document.body.classList.contains("converge-page-open"));
-        if (!isDiwaliOpen) {
+           document.body.classList.contains("converge-page-open") ||
+           !!document.querySelector(".promo-modal-root.is-visible") ||
+           document.body.classList.contains("promo-modal-open"));
+        if (!isBlockingModalOpen) {
           triggerDrawer();
         }
       }, 7000);
+    };
+
+    const handlePromoModalOpen = () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      if (periodicTimerRef.current) {
+        clearTimeout(periodicTimerRef.current);
+        periodicTimerRef.current = null;
+      }
+    };
+
+    const handlePromoModalClose = () => {
+      if (!isOpenRef.current && initialTriggerRef.current && !periodicTimerRef.current) {
+        scheduleNextPeriodic(12000);
+      }
     };
 
     const handleExplicitOpen = () => {
@@ -135,6 +160,8 @@ export default function AutoContactDrawer() {
 
     window.addEventListener("converge-modal:opened", handleDiwaliModalOpened);
     window.addEventListener("converge-modal:open", handleDiwaliModalOpened);
+    window.addEventListener("promo-modal:open", handlePromoModalOpen);
+    window.addEventListener("promo-modal:close", handlePromoModalClose);
     window.addEventListener("doors:closed", handleDoorsClosed);
     window.addEventListener("converge-modal:closed", handleDoorsClosed);
     window.addEventListener("open:contact-modal", handleExplicitOpen);
@@ -145,6 +172,8 @@ export default function AutoContactDrawer() {
     return () => {
       window.removeEventListener("converge-modal:opened", handleDiwaliModalOpened);
       window.removeEventListener("converge-modal:open", handleDiwaliModalOpened);
+      window.removeEventListener("promo-modal:open", handlePromoModalOpen);
+      window.removeEventListener("promo-modal:close", handlePromoModalClose);
       window.removeEventListener("doors:closed", handleDoorsClosed);
       window.removeEventListener("converge-modal:closed", handleDoorsClosed);
       window.removeEventListener("open:contact-modal", handleExplicitOpen);

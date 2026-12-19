@@ -68,20 +68,47 @@ export default function DualConvergeModal() {
     }
   }, [isMounted, isVisible, isClosing, handleClose, openPage]);
 
+  const isPromoModalOpen = useCallback(() => {
+    if (typeof document === "undefined") return false;
+    return (
+      document.body.classList.contains("promo-modal-open") ||
+      !!document.querySelector(".promo-modal-root.is-visible")
+    );
+  }, []);
+
   const autoTrigger = useCallback(() => {
     if (didAutoTriggerRef.current) return;
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
+    if (isPromoModalOpen()) return;
     didAutoTriggerRef.current = true;
     openPage();
-  }, [openPage]);
+  }, [openPage, isPromoModalOpen]);
 
   useEffect(() => {
     // Diwali modal glides in from the left side to the right position after splash screen finishes
-    const handleSplashClosed = () => {
+    const scheduleAutoTrigger = () => {
+      if (didAutoTriggerRef.current) return;
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
         autoTrigger();
       }, 3500);
+    };
+
+    const handleSplashClosed = () => {
+      scheduleAutoTrigger();
+    };
+
+    const handlePromoOpen = () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+
+    const handlePromoClose = () => {
+      if (!didAutoTriggerRef.current && !isMounted) {
+        scheduleAutoTrigger();
+      }
     };
 
     const handleLanternTrigger = () => {
@@ -90,6 +117,8 @@ export default function DualConvergeModal() {
 
     window.addEventListener("splash:closed", handleSplashClosed);
     window.addEventListener("splash:dismiss", handleSplashClosed);
+    window.addEventListener("promo-modal:open", handlePromoOpen);
+    window.addEventListener("promo-modal:close", handlePromoClose);
     window.addEventListener("open:converge-modal", handleLanternTrigger);
     window.addEventListener("toggle:converge-modal", handleLanternTrigger);
     (window as unknown as { openConvergeModal?: () => void }).openConvergeModal = openPage;
@@ -97,23 +126,22 @@ export default function DualConvergeModal() {
 
     const checkInitial = setTimeout(() => {
       const hasSplash = document.querySelector(".splash-overlay:not(.is-exiting)") !== null;
-      if (!hasSplash) {
-        if (timerRef.current) clearTimeout(timerRef.current);
-        timerRef.current = setTimeout(() => {
-          autoTrigger();
-        }, 3500);
+      if (!hasSplash && !isPromoModalOpen()) {
+        scheduleAutoTrigger();
       }
     }, 150);
 
     return () => {
       window.removeEventListener("splash:closed", handleSplashClosed);
       window.removeEventListener("splash:dismiss", handleSplashClosed);
+      window.removeEventListener("promo-modal:open", handlePromoOpen);
+      window.removeEventListener("promo-modal:close", handlePromoClose);
       window.removeEventListener("open:converge-modal", handleLanternTrigger);
       window.removeEventListener("toggle:converge-modal", handleLanternTrigger);
       clearTimeout(checkInitial);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [autoTrigger, togglePage]);
+  }, [autoTrigger, togglePage, isMounted, isPromoModalOpen, openPage]);
 
   // Lock background scroll while drop-down page is active
   useEffect(() => {

@@ -28,6 +28,8 @@
   position: relative;
   overflow: hidden;
   scroll-margin-top: 96px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 /* =====================================================================

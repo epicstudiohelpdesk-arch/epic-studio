@@ -168,7 +168,7 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
         {/* Never hide primary copy when scripts are unavailable (crawlers, reader modes). */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.splash-overlay{display:none!important}`}</style>
         </noscript>
         <JsonLd data={schemaGraph([organizationNode(), websiteNode()])} />
       </head>

@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import Header from "@/components/Header";
 import LineSidebar from "@/components/LineSidebar";
 import DiwaliFireworks from "@/components/diwali-decor/DiwaliFireworks";
 import HeroDiyaDuo from "@/components/diwali-decor/HeroDiyaDuo";
 import { DIWALI_DECOR_ENABLED } from "@/components/diwali-decor/config";
-import PromoVideoModal from "@/components/PromoVideoModal";
+import PromoVideoModal, { type PromoVideoModalHandle } from "@/components/PromoVideoModal";
+
+const PROMO_VIDEO_DESKTOP = "/assets/promo-video/promo-web.mp4";
+const PROMO_VIDEO_MOBILE = "/assets/promo-video/promo-mobile.mp4";
+const PROMO_POSTER_SRC = "/assets/promo-video/promo-poster.webp";
 
 const stats = [
   ["500", "+", "Happy client"],
@@ -46,21 +50,57 @@ export default function HeroSection() {
   >("phone-entering");
   const [isDesktop, setIsDesktop] = useState(false);
   const [isPromoOpen, setIsPromoOpen] = useState(false);
-  const promoVideoPreloadedRef = useRef(false);
-  const promoVideoSrc =
-    "/assets/promo-video/EPIC%20STUDIO%20%E2%80%94%20Full-Spectrum%20Tech%20%26%20Campaign%20Agency%203.mp4";
+  const [isPromoWarmed, setIsPromoWarmed] = useState(false);
+  const [promoVideoSrc, setPromoVideoSrc] = useState("");
+  const promoModalRef = useRef<PromoVideoModalHandle | null>(null);
+  const promoPosterPreloadedRef = useRef(false);
 
-  const preloadPromoVideo = () => {
-    if (promoVideoPreloadedRef.current || typeof document === "undefined") return;
-    promoVideoPreloadedRef.current = true;
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "video";
-    link.href = promoVideoSrc;
-    // @ts-expect-error - fetchPriority is supported in modern browsers
-    link.fetchPriority = "high";
-    document.head.appendChild(link);
-  };
+  const resolvePromoVideoSrc = useCallback(() => {
+    if (typeof window === "undefined") return PROMO_VIDEO_DESKTOP;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const useCompact = window.innerWidth <= 768 || Boolean(nav.connection?.saveData);
+    return useCompact ? PROMO_VIDEO_MOBILE : PROMO_VIDEO_DESKTOP;
+  }, []);
+
+  const preloadPromoPoster = useCallback(() => {
+    if (promoPosterPreloadedRef.current || typeof window === "undefined") return;
+    promoPosterPreloadedRef.current = true;
+    const img = new Image();
+    img.src = PROMO_POSTER_SRC;
+    if ("decode" in img) {
+      img.decode().catch(() => {});
+    }
+  }, []);
+
+  const warmPromoVideo = useCallback(() => {
+    preloadPromoPoster();
+    setPromoVideoSrc((prev) => prev || resolvePromoVideoSrc());
+    setIsPromoWarmed(true);
+    promoModalRef.current?.warm();
+  }, [preloadPromoPoster, resolvePromoVideoSrc]);
+
+  // Resolve optimal stream once on mount and warm metadata/poster in idle time
+  // so the first click renders frame 0 and begins playback immediately.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setPromoVideoSrc((prev) => prev || resolvePromoVideoSrc());
+
+    const triggerWarm = () => {
+      preloadPromoPoster();
+      setIsPromoWarmed(true);
+    };
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      const id = idleWindow.requestIdleCallback(triggerWarm, { timeout: 800 });
+      return () => idleWindow.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(triggerWarm, 500);
+    return () => window.clearTimeout(id);
+  }, [preloadPromoPoster, resolvePromoVideoSrc]);
 
   useEffect(() => {
     const checkDesktop = () => {
@@ -1219,16 +1259,17 @@ export default function HeroSection() {
 
 
 
-        <a
+        <button
+          type="button"
           className="play-button"
-          href="#"
           aria-label="Play promo video"
-          onMouseEnter={preloadPromoVideo}
-          onFocus={preloadPromoVideo}
-          onPointerDown={preloadPromoVideo}
-          onClick={(e) => {
-            e.preventDefault();
-            preloadPromoVideo();
+          onMouseEnter={warmPromoVideo}
+          onFocus={warmPromoVideo}
+          onPointerDown={warmPromoVideo}
+          onTouchStart={warmPromoVideo}
+          onClick={() => {
+            warmPromoVideo();
+            promoModalRef.current?.playFromGesture();
             setIsPromoOpen(true);
           }}
         >
@@ -1255,7 +1296,7 @@ export default function HeroSection() {
               </textPath>
             </text>
           </svg>
-        </a>
+        </button>
 
         <div className={`hero-icons ${isPersonHidden ? "icons-sunk" : ""}`} aria-hidden="true">
           <span className="float-icon fi-ig" style={{ transform: "rotate(-16deg)" }}>
@@ -1282,9 +1323,12 @@ export default function HeroSection() {
       {DIWALI_DECOR_ENABLED && isDesktop && <HeroDiyaDuo />}
 
       <PromoVideoModal
+        ref={promoModalRef}
         open={isPromoOpen}
         onClose={() => setIsPromoOpen(false)}
         videoSrc={promoVideoSrc}
+        posterSrc={PROMO_POSTER_SRC}
+        warm={isPromoWarmed}
         title="Full-Spectrum Tech & Campaign Agency"
       />
     </div>

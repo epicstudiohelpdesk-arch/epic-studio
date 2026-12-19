@@ -1048,7 +1048,13 @@ img {
   bottom: calc(102 * var(--u, 1px));
   width: calc(100 * var(--u, 1px));
   height: calc(100 * var(--u, 1px));
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -1650,8 +1656,7 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
   .hero-bg-typography-outline:not(.typography-mobile):not(.typography-website):not(.typography-social),
   .hero-mobile-features,
   .hero-website-features:not(.mobile-only-website-features),
-  .hero-social-linesidebar,
-  .play-button {
+  .hero-social-linesidebar {
     display: none !important;
   }
   .marquee-strip {
@@ -1667,7 +1672,23 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
     width: 9px;
     height: 9px;
     margin-inline: 14px;
-  }}
+  }
+}
+@media (min-width: 601px) and (max-width: 768px) {
+  .play-button {
+    display: grid !important;
+    left: calc(50% + 125px) !important;
+    bottom: 64px !important;
+    width: 72px !important;
+    height: 72px !important;
+    z-index: 30 !important;
+    pointer-events: auto !important;
+  }
+  .play-button .play-core i {
+    margin-left: 4px !important;
+    border-width: 8px 0 8px 13px !important;
+  }
+}
 @media (max-width: 480px) {
   .brand strong {
     font-size: 20px;

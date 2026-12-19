@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import "./splash.css";
 
 const AUTO_DISMISS_MS = 1200;
-const EXIT_DURATION_MS = 400;
+const EXIT_DURATION_MS = 520;
 const SPLASH_SEEN_KEY = "epic_splash_seen";
 
 const hasSeenSplashInSession = () => {
@@ -20,7 +20,10 @@ const hasSeenSplashInSession = () => {
 export default function SplashScreen() {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
-  const [isVisible, setIsVisible] = useState(false);
+  // Render in initial HTML/SSR so the splash screen covers frame 0 with zero
+  // split-second flash of the page behind it. Repeat visits are hidden before
+  // first paint via `html:not([data-splash-active="true"]) .splash-overlay`.
+  const [isVisible, setIsVisible] = useState(!isAdmin);
   const [isExiting, setIsExiting] = useState(false);
   const hasStartedExit = useRef(false);
   const exitTimer = useRef<number | null>(null);
