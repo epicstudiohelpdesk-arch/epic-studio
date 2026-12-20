@@ -322,8 +322,13 @@ export default function HeroSection() {
     };
 
     let splashListenerAttached = false;
+    let splashFallbackTimer: number | null = null;
     const startLoopOnSplashDismiss = () => {
       splashListenerAttached = false;
+      if (splashFallbackTimer !== null) {
+        window.clearTimeout(splashFallbackTimer);
+        splashFallbackTimer = null;
+      }
       runAnimationLoop(true);
     };
 
@@ -334,6 +339,12 @@ export default function HeroSection() {
       splashListenerAttached = true;
       window.addEventListener("splash:dismiss", startLoopOnSplashDismiss, { once: true });
       window.addEventListener("splash:closed", startLoopOnSplashDismiss, { once: true });
+      // Safety fallback in case splash:closed fired before this listener attached
+      splashFallbackTimer = window.setTimeout(() => {
+        if (!isSplashActive()) {
+          startLoopOnSplashDismiss();
+        }
+      }, 1500);
     } else {
       runAnimationLoop(true);
     }
@@ -355,6 +366,9 @@ export default function HeroSection() {
 
     return () => {
       clearAllTimers();
+      if (splashFallbackTimer !== null) {
+        window.clearTimeout(splashFallbackTimer);
+      }
       if (splashListenerAttached) {
         window.removeEventListener("splash:dismiss", startLoopOnSplashDismiss);
         window.removeEventListener("splash:closed", startLoopOnSplashDismiss);
