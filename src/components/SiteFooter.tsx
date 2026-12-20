@@ -153,7 +153,7 @@ export default function SiteFooter() {
                 <span className="fd-logo-star" aria-hidden="true">
                   <img
                     src="/brand_logo/dark.webp"
-                    alt=""
+                    alt="EPIC STUDIO official logo"
                     width={34}
                     height={34}
                     style={{ width: "100%", height: "100%", objectFit: "contain" }}

@@ -184,9 +184,9 @@ export const SERVICES: Service[] = [
     name: "Mobile App Development",
     shortName: "Mobile Development",
     eyebrow: "02 // MOBILE APP DEVELOPMENT",
-    title: "iOS, Android & Cross-Platform App Development",
+    title: "Mobile App Development Company India — iOS & Android",
     description:
-      "EPIC STUDIO builds native iOS and Android apps plus React Native and Flutter products with offline-first architecture and hardened mobile security.",
+      "EPIC STUDIO is a mobile app development company in India building iOS, Android, React Native & Flutter apps with offline-first architecture and security.",
     summary:
       "EPIC STUDIO develops native iOS and Android apps and cross-platform products in React Native and Flutter. Engagements cover product definition, interface design, offline-first architecture, secure release pipelines and post-launch maintenance.",
     definition:
@@ -454,9 +454,9 @@ export const SERVICES: Service[] = [
     name: "UI/UX, Web Design & Brand Systems",
     shortName: "UI/UX & Web Design",
     eyebrow: "04 // UI/UX & BRAND SYSTEMS",
-    title: "Web Design, UI/UX Systems & Brand Identity",
+    title: "Website Design Agency in India — UI/UX & Brand Systems",
     description:
-      "EPIC STUDIO designs accessible websites, product interfaces, scalable design systems and brand identities that engineering teams can implement without drift.",
+      "EPIC STUDIO is a website design agency in India crafting high-speed websites, UI/UX design systems, and brand identities engineered for conversion.",
     summary:
       "EPIC STUDIO designs websites, product interfaces, multi-brand design systems and visual identities. Work is delivered as implementation-ready components, tokens and usage rules so design survives handoff to engineering.",
     definition:
