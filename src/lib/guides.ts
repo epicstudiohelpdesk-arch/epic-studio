@@ -36,7 +36,7 @@ export const GUIDES: Guide[] = [
     title: "Website Development Cost in India (2026 Guide)",
     metaTitle: "Website Development Cost in India (2026) | EPIC STUDIO",
     metaDescription:
-      "Breakdown of website development cost in India in INR: custom Next.js sites, SaaS web apps, timelines, and agency vs template tradeoffs.",
+      "Detailed breakdown of website development cost in India in INR: custom Next.js sites, SaaS web apps, timelines, and agency vs template tradeoffs.",
     eyebrow: "India Engineering & Pricing Guide",
     lead: "What Indian startups and enterprises actually pay for a production website, SaaS portal, or custom web application—and what drives the budget.",
     tldr: "Custom business websites in India typically cost ₹1.5L–₹5L for high-speed Next.js marketing sites and ₹6L–₹25L+ for custom SaaS platforms, depending on integrations, UI/UX complexity, and security compliance.",
@@ -108,7 +108,7 @@ export const GUIDES: Guide[] = [
     title: "Mobile App Development Cost in India (2026 Guide)",
     metaTitle: "Mobile App Development Cost in India (2026) | EPIC STUDIO",
     metaDescription:
-      "Compare iOS, Android, React Native & Flutter mobile app development costs in India, MVP timelines, UPI integration, and AI feature budgets.",
+      "Compare iOS, Android, React Native & Flutter mobile app development costs in India, MVP timelines, UPI/Razorpay integration, and AI feature budgets.",
     eyebrow: "India Mobile Engineering Guide",
     lead: "Realistic budgets and delivery timelines for native iOS, Android, React Native, and Flutter apps built for Indian and global users.",
     tldr: "Mobile app development in India ranges from ₹3.5L–₹9L for a focused MVP in React Native or Flutter, and ₹12L–₹40L+ for multi-role enterprise or AI-enabled iOS and Android platforms.",
@@ -236,9 +236,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "nextjs-vs-wordpress-india",
     title: "Next.js vs WordPress for Business Websites in India",
-    metaTitle: "Next.js vs WordPress in India (2026 Comparison) | EPIC STUDIO",
+    metaTitle: "Next.js vs WordPress India (2026) | EPIC STUDIO",
     metaDescription:
-      "Compare Next.js vs WordPress for Indian business websites: mobile speed on 4G, Google Core Web Vitals, SEO, security, and total cost.",
+      "Compare Next.js vs WordPress for Indian business websites: 4G mobile speed, Google Core Web Vitals, technical SEO, security, and total ownership cost.",
     eyebrow: "Web Architecture Comparison",
     lead: "Why high-growth Indian brands are migrating from plugin-heavy WordPress sites to custom Next.js architectures—and when each makes sense.",
     tldr: "Next.js outperforms WordPress on Indian 4G mobile speed, Core Web Vitals, security, and custom web app scalability, while WordPress remains suitable only for simple editorial blogs managed by non-technical teams on tight budgets.",

@@ -25,6 +25,7 @@ const footerNav: Record<string, { label: string; href: string }[]> = {
   Resources: [
     { label: "Case Studies", href: "/work" },
     { label: "Service Index", href: "/services" },
+    { label: "India Guides", href: "/insights" },
     { label: "FAQ", href: "/faq" },
     { label: "About", href: "/about" },
     { label: "Global coverage", href: "/locations" },

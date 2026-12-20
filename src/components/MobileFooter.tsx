@@ -29,6 +29,7 @@ const footerNav: { heading: string; items: { label: string; href: string }[] }[]
     heading: "Resources",
     items: [
       { label: "Case Studies", href: "/work" },
+      { label: "India Guides", href: "/insights" },
       { label: "Global Coverage", href: "/locations" },
       { label: "FAQ", href: "/faq" },
       { label: "All Services", href: "/services" },

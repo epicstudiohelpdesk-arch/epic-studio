@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/faq`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/locations`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/insights`, lastModified, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${SITE_URL}/join`, lastModified, changeFrequency: "monthly", priority: 0.75 },
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/domains`, lastModified, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "monthly", priority: 0.5 },

@@ -37,7 +37,10 @@ export function buildMetadata(opts: MetaOptions): Metadata {
     description: opts.description,
     alternates: {
       canonical: url,
-      ...(opts.languages ? { languages: opts.languages } : {}),
+      languages: opts.languages ?? {
+        "en-IN": url,
+        "x-default": url,
+      },
     },
     openGraph: {
       type: opts.type ?? "website",

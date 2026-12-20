@@ -26,7 +26,7 @@ import {
 import "@/app/geo.css";
 
 const PATH = "/services";
-const TITLE = "Services — Software, Mobile, AI, Design, GovTech & Video";
+const TITLE = "Services — Software, Mobile, AI, Design & GovTech";
 const DESCRIPTION =
   "Explore EPIC STUDIO's six services: enterprise software engineering, mobile apps, AI automation, UI/UX systems, GovTech platforms and video production.";
 

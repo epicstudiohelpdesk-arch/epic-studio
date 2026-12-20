@@ -25,9 +25,9 @@ import {
 import "@/app/geo.css";
 
 const PATH = "/locations";
-const TITLE = "Global Delivery — USA, UK, Europe, UAE, Singapore & India";
+const TITLE = "Global Delivery — India, USA, UK, Europe & UAE";
 const DESCRIPTION =
-  "EPIC STUDIO delivers software, mobile, AI, design and video for clients in the USA, UK, Europe, UAE/Dubai, Singapore and India, with regional compliance and time-zone overlap.";
+  "EPIC STUDIO delivers software, mobile, AI, design and video across India, USA, UK, Europe, UAE and Singapore with regional compliance and IST overlap.";
 
 export const metadata: Metadata = buildMetadata({
   title: TITLE,

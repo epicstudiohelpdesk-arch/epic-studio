@@ -10,6 +10,7 @@ import {
 } from "@/lib/regions";
 import { SERVICES } from "@/lib/services";
 import { CASE_STUDIES } from "@/lib/case-studies";
+import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 import {
   breadcrumbNode,
@@ -172,6 +173,20 @@ export default async function RegionPage({
               Client hubs are collaboration points; contracting details are
               confirmed in the statement of work.
             </div>
+            {region.slug === "india" && (
+              <div className="geo-block" style={{ marginTop: 24 }}>
+                <h3>India Engineering &amp; Pricing Guides</h3>
+                <ul>
+                  {GUIDES.map((g) => (
+                    <li key={g.slug}>
+                      <Link className="geo-link" href={`/insights/${g.slug}`}>
+                        {g.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </GeoSection>
