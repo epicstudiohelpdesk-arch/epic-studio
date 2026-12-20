@@ -62,7 +62,7 @@ export function GET() {
     "- Legal/trading name: EPIC STUDIO",
     "- Studio type: technology and design studio (software engineering, mobile, AI, design systems, GovTech, video)",
     "- Primary domain: www.epic-studio.in",
-    "- Primary email: contact@epic-studio.in",
+    `- Primary email: ${SITE.email}`,
     "- Primary phone: +91 62917 73811",
     "- Base: Kolkata, West Bengal, India",
     "- India coverage: Pan-India (Kolkata, Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, Noida, Gurugram, Jaipur, Kochi, Chandigarh)",

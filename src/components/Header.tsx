@@ -915,7 +915,7 @@ function Header() {
 
             {/* Join Us Button */}
             <Link
-              href="/contact"
+              href="/join"
               className="join-pill"
               onMouseEnter={handleNonDropdownEnter}
               aria-label="Join EPIC Studio"
@@ -1474,7 +1474,7 @@ function Header() {
           <div className="mobile-menu-footer">
             <div className="mobile-footer-actions">
               <Link
-                href="/contact"
+                href="/join"
                 className="mobile-join-btn"
                 onClick={() => closeMobileMenu()}
                 aria-label="Join EPIC Studio"
@@ -1521,12 +1521,12 @@ function Header() {
 
             <div className="mobile-footer-info-card">
               <div className="mobile-footer-info-row">
-                <a href="mailto:contact@epic-studio.in" className="mobile-info-pill">
+                <a href="mailto:epicstudiohelpdesk@gmail.com" className="mobile-info-pill">
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect width="20" height="16" x="2" y="4" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
-                  <span>contact@epic-studio.in</span>
+                  <span>epicstudiohelpdesk@gmail.com</span>
                 </a>
                 <a href="tel:+916291773811" className="mobile-info-pill">
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">

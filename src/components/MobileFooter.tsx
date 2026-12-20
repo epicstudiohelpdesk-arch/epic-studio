@@ -175,8 +175,8 @@ export default function MobileFooter() {
               </div>
               <div className="mf-contact-row">
                 <small>Email</small>
-                <a href="mailto:contact@epic-studio.in">
-                  <strong>contact@epic-studio.in</strong>
+                <a href="mailto:epicstudiohelpdesk@gmail.com">
+                  <strong>epicstudiohelpdesk@gmail.com</strong>
                 </a>
               </div>
               <div className="mf-contact-row">

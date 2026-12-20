@@ -152,7 +152,7 @@ export default function PrivacyPage() {
                 </tr>
                 <tr>
                   <th scope="row">Data Controller</th>
-                  <td>contact@epic-studio.in</td>
+                  <td>epicstudiohelpdesk@gmail.com</td>
                 </tr>
                 <tr>
                   <th scope="row">Direct Contact</th>

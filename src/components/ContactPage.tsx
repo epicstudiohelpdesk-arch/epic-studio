@@ -1050,9 +1050,9 @@ END:VCALENDAR`;
                       <button
                         type="button"
                         className="hotline-action-btn"
-                        onClick={() => handleCopyText("contact@epic-studio.in", "Email Address")}
+                        onClick={() => handleCopyText("epicstudiohelpdesk@gmail.com", "Email Address")}
                       >
-                        <span>contact@epic-studio.in</span>
+                        <span>epicstudiohelpdesk@gmail.com</span>
                         <span>COPY</span>
                       </button>
                     </div>
@@ -1142,7 +1142,7 @@ END:VCALENDAR`;
                       </div>
 
                       <a
-                        href="mailto:contact@epic-studio.in?subject=NDA%20Request%20-%20EPIC%20Studio"
+                        href="mailto:epicstudiohelpdesk@gmail.com?subject=NDA%20Request%20-%20EPIC%20Studio"
                         className="hotline-action-btn"
                       >
                         <span>Request NDA</span>

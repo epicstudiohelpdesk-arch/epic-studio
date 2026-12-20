@@ -46,8 +46,8 @@ export const SITE = {
   shortDescription:
     "A senior-only studio for enterprise software, mobile apps, AI automation, design systems and GovTech platforms.",
   foundingDate: "2020",
-  email: "contact@epic-studio.in",
-  supportEmail: "contact@epic-studio.in",
+  email: "epicstudiohelpdesk@gmail.com",
+  supportEmail: "epicstudiohelpdesk@gmail.com",
   phones: ["+91-62917-73811", "+91-79805-95630"],
   address: {
     streetAddress: "Baruipur",

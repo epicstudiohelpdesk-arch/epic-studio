@@ -88,7 +88,7 @@ export default function SiteFooter() {
                     />
                   </svg>
                 </Link>
-                <a className="fd-chip" href="mailto:contact@epic-studio.in">
+                <a className="fd-chip" href="mailto:epicstudiohelpdesk@gmail.com">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
                       d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
@@ -98,7 +98,7 @@ export default function SiteFooter() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  contact@epic-studio.in
+                  epicstudiohelpdesk@gmail.com
                 </a>
                 <a className="fd-chip" href="tel:+917980595630">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -150,12 +150,13 @@ export default function SiteFooter() {
             <div className="fd-brand">
               <Link className="fd-logo" href="/" aria-label="EPIC STUDIO home">
                 <span className="fd-logo-star" aria-hidden="true">
-                  <svg viewBox="0 0 100 100" fill="none">
-                    <path
-                      d="M 50 0 Q 50 50 100 50 Q 50 50 50 100 Q 50 50 0 50 Q 50 50 50 0 Z"
-                      fill="currentColor"
-                    />
-                  </svg>
+                  <img
+                    src="/brand_logo/dark.webp"
+                    alt=""
+                    width={34}
+                    height={34}
+                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                  />
                 </span>
                 <span className="fd-logo-copy">
                   <strong>EPIC STUDIO</strong>
@@ -254,7 +255,7 @@ export default function SiteFooter() {
                   </span>
                   <span className="fd-contact-copy">
                     <small>Email us</small>
-                    <a href="mailto:contact@epic-studio.in">contact@epic-studio.in</a>
+                    <a href="mailto:epicstudiohelpdesk@gmail.com">epicstudiohelpdesk@gmail.com</a>
                   </span>
                 </li>
                 <li>

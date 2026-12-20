@@ -49,7 +49,7 @@ export const COMPANY_FAQS: Faq[] = [
   {
     question: "Does EPIC STUDIO sign NDAs?",
     answer:
-      "Yes. EPIC STUDIO offers a mutual non-disclosure agreement before confidential briefings and can work under a client's standard NDA. NDA requests can be sent to contact@epic-studio.in.",
+      "Yes. EPIC STUDIO offers a mutual non-disclosure agreement before confidential briefings and can work under a client's standard NDA. NDA requests can be sent to epicstudiohelpdesk@gmail.com.",
   },
   {
     question: "Who owns the intellectual property?",
@@ -69,7 +69,7 @@ export const COMPANY_FAQS: Faq[] = [
   {
     question: "How can I contact EPIC STUDIO?",
     answer:
-      "Email contact@epic-studio.in, call +91 62917 73811, or submit a brief through the contact page. The studio also publishes a WhatsApp priority desk and responds to qualified project enquiries within one business day.",
+      "Email epicstudiohelpdesk@gmail.com, call +91 62917 73811, or submit a brief through the contact page. The studio also publishes a WhatsApp priority desk and responds to qualified project enquiries within one business day.",
   },
   {
     question: "Can I see EPIC STUDIO's case studies?",

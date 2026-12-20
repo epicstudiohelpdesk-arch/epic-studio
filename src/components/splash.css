@@ -7,7 +7,7 @@
   font-display: swap;
 }
 
-html:not([data-splash-active="true"]) .splash-overlay {
+html:not([data-splash-active="true"]) .splash-overlay:not(.is-exiting) {
   display: none !important;
 }
 
@@ -415,7 +415,7 @@ html:not([data-splash-active="true"]) .splash-overlay {
 }
 
 @media (max-width: 600px) {
-  html:not([data-splash-active="true"]) .splash-overlay {
+  html:not([data-splash-active="true"]) .splash-overlay:not(.is-exiting) {
   display: none !important;
 }
 

@@ -291,7 +291,7 @@ export default function LetsBuildSection() {
       });
       const data = await res.json();
       if (!res.ok || data.error) {
-        throw new Error(data.error || "Submission failed. Please email contact@epic-studio.in directly.");
+        throw new Error(data.error || "Submission failed. Please email epicstudiohelpdesk@gmail.com directly.");
       }
 
       setSubmittedData({
@@ -353,7 +353,7 @@ export default function LetsBuildSection() {
       });
       const data = await res.json();
       if (!res.ok || data.error) {
-        throw new Error(data.error || "Booking failed. Please email contact@epic-studio.in directly.");
+        throw new Error(data.error || "Booking failed. Please email epicstudiohelpdesk@gmail.com directly.");
       }
 
       setSubmittedData({
@@ -482,10 +482,10 @@ END:VCALENDAR`;
           <div className="bld-left-actions">
             <div className="bld-icon-actions" role="group" aria-label="Direct contact channels">
               <a
-                href="mailto:contact@epic-studio.in?subject=Direct%20Architecture%20Inquiry%20%E2%80%94%20EPIC%20Studio"
+                href="mailto:epicstudiohelpdesk@gmail.com?subject=Direct%20Architecture%20Inquiry%20%E2%80%94%20EPIC%20Studio"
                 className="bld-icon-btn bld-icon-btn-primary"
-                aria-label="Direct Email Brief (contact@epic-studio.in)"
-                title="Direct Email Brief (contact@epic-studio.in)"
+                aria-label="Direct Email Brief (epicstudiohelpdesk@gmail.com)"
+                title="Direct Email Brief (epicstudiohelpdesk@gmail.com)"
               >
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -1110,9 +1110,9 @@ END:VCALENDAR`;
                     <button
                       type="button"
                       className="hotline-action-btn"
-                      onClick={() => handleCopyText("contact@epic-studio.in", "Email Address")}
+                      onClick={() => handleCopyText("epicstudiohelpdesk@gmail.com", "Email Address")}
                     >
-                      <span>contact@epic-studio.in</span>
+                      <span>epicstudiohelpdesk@gmail.com</span>
                       <span>COPY</span>
                     </button>
                   </div>
@@ -1199,7 +1199,7 @@ END:VCALENDAR`;
                     </div>
 
                     <a
-                      href="mailto:contact@epic-studio.in?subject=NDA%20Request%20-%20EPIC%20Studio"
+                      href="mailto:epicstudiohelpdesk@gmail.com?subject=NDA%20Request%20-%20EPIC%20Studio"
                       className="hotline-action-btn"
                     >
                       <span>Request NDA</span>

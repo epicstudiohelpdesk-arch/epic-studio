@@ -57,12 +57,7 @@ export default function SplashScreen() {
       // Ignore storage restrictions
     }
 
-    if (typeof document !== "undefined") {
-      document.documentElement.removeAttribute("data-splash-active");
-      document.body.classList.remove("splash-active");
-    }
     if (typeof window !== "undefined") {
-      (window as unknown as { __SPLASH_ACTIVE__?: boolean }).__SPLASH_ACTIVE__ = false;
       window.dispatchEvent(new CustomEvent("splash:dismiss"));
     }
 
@@ -71,10 +66,15 @@ export default function SplashScreen() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     exitTimer.current = window.setTimeout(
       () => {
-        setIsVisible(false);
+        if (typeof document !== "undefined") {
+          document.documentElement.removeAttribute("data-splash-active");
+          document.body.classList.remove("splash-active");
+        }
         if (typeof window !== "undefined") {
+          (window as unknown as { __SPLASH_ACTIVE__?: boolean }).__SPLASH_ACTIVE__ = false;
           window.dispatchEvent(new CustomEvent("splash:closed"));
         }
+        setIsVisible(false);
       },
       reducedMotion ? 0 : EXIT_DURATION_MS,
     );
