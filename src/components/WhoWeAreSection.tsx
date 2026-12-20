@@ -72,7 +72,7 @@ function StatCounter({ target }: { target: number }) {
 export default function WhoWeAreSection() {
 
   return (
-    <section className="who-classic-section" id="who-we-are" aria-labelledby="who-we-are-title">
+    <section className="who-classic-section" data-anim-scope id="who-we-are" aria-labelledby="who-we-are-title">
       {/* Hero Blue Ambient Color Leak (Fluid atmospheric spread below marquee into 01 section) */}
       <div className="who-hero-blue-leak" aria-hidden="true" />
 

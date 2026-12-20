@@ -505,6 +505,11 @@ const PromoVideoModal = forwardRef<PromoVideoModalHandle, PromoVideoModalProps>(
             will-change: opacity;
             overscroll-behavior: contain;
           }
+          .promo-modal-root:not(.is-visible) .promo-modal-backdrop {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            will-change: auto;
+          }
           .promo-modal-root.is-visible .promo-modal-backdrop {
             opacity: 1;
           }

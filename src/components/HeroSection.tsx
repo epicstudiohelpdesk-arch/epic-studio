@@ -149,39 +149,27 @@ export default function HeroSection() {
   }, []);
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const isOffscreenRef = useRef(false);
   const clearAllTimersRef = useRef<() => void>(() => {});
   const runAnimationLoopRef = useRef<(isInitial?: boolean) => void>(() => {});
-
-  // Pause purely decorative infinite animations and act timers while the hero is offscreen
-  useEffect(() => {
-    const el = wrapperRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
-    const rootMargin = isMobile ? "50px 0px 50px 0px" : "350px 0px 350px 0px";
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        const offscreen = !entry.isIntersecting;
-        el.classList.toggle("is-offscreen", offscreen);
-        isOffscreenRef.current = offscreen;
-        if (offscreen) {
-          clearAllTimersRef.current();
-        } else {
-          runAnimationLoopRef.current(false);
-        }
-      },
-      { rootMargin }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   useEffect(() => {
     // Apply act flips on a frame boundary: a raw setTimeout callback can land
     // mid-frame, so the style recalc collides with the frame deadline and the
     // entry/exit transition stutters right at its first frames.
+    let activeTimers: NodeJS.Timeout[] = [];
+    let pendingRafId: number | null = null;
+
     const go = (state: Parameters<typeof setAnimState>[0]) => {
-      requestAnimationFrame(() => setAnimState(state));
+      if (pendingRafId !== null) {
+        cancelAnimationFrame(pendingRafId);
+      }
+      pendingRafId = requestAnimationFrame(() => {
+        pendingRafId = null;
+        if (typeof document !== "undefined" && document.hidden) {
+          return;
+        }
+        setAnimState(state);
+      });
     };
 
     if (!ENABLE_ACTS_LOOP) {
@@ -189,16 +177,20 @@ export default function HeroSection() {
       return;
     }
 
-    let activeTimers: NodeJS.Timeout[] = [];
-
     const clearAllTimers = () => {
       activeTimers.forEach(clearTimeout);
       activeTimers = [];
+      if (pendingRafId !== null) {
+        cancelAnimationFrame(pendingRafId);
+        pendingRafId = null;
+      }
     };
 
     const runAnimationLoop = (isInitial = false) => {
       clearAllTimers();
-      if (isOffscreenRef.current) return;
+      if (typeof document !== "undefined" && document.hidden) {
+        return;
+      }
 
       const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
@@ -336,10 +328,7 @@ export default function HeroSection() {
     };
 
     clearAllTimersRef.current = clearAllTimers;
-    runAnimationLoopRef.current = (isInitial = false) => {
-      if (isOffscreenRef.current) return;
-      runAnimationLoop(isInitial);
-    };
+    runAnimationLoopRef.current = runAnimationLoop;
 
     if (isSplashActive()) {
       splashListenerAttached = true;
@@ -352,12 +341,17 @@ export default function HeroSection() {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         clearAllTimers();
-      } else if (!isSplashActive()) {
-        runAnimationLoop(true);
+        wrapperRef.current?.classList.add("is-offscreen");
+      } else {
+        wrapperRef.current?.classList.remove("is-offscreen");
+        if (!isSplashActive()) {
+          runAnimationLoop(false);
+        }
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", clearAllTimers);
 
     return () => {
       clearAllTimers();
@@ -366,6 +360,7 @@ export default function HeroSection() {
         window.removeEventListener("splash:closed", startLoopOnSplashDismiss);
       }
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pagehide", clearAllTimers);
     };
   }, [ENABLE_ACTS_LOOP]);
 

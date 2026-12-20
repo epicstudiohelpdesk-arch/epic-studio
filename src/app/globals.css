@@ -293,7 +293,6 @@ img {
   background: rgba(248, 248, 242, 0.06);
   color: rgba(248, 248, 242, 0.65);
   cursor: pointer;
-  will-change: background-color, border-color, color;
   transition: none !important;
 }
 .search-shortcut {
@@ -308,7 +307,6 @@ img {
   font-size: calc(10 * var(--u, 1px));
   font-weight: 900;
   letter-spacing: 0.04em;
-  will-change: background-color, color;
   transition: none !important;
 }
 .search-button:hover,
@@ -338,7 +336,6 @@ img {
   cursor: pointer;
   text-decoration: none;
   font-family: inherit;
-  will-change: background-color, border-color, color, box-shadow;
   transition: none !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   white-space: nowrap;
@@ -352,7 +349,6 @@ img {
   background: rgba(0, 0, 0, 0.08);
   color: #000000;
   flex-shrink: 0;
-  will-change: background-color, color;
   transition: none !important;
 }
 .join-pill-icon svg {
@@ -364,7 +360,6 @@ img {
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #000000;
-  will-change: color;
   transition: none !important;
 }
 .join-pill:hover,
@@ -6834,7 +6829,7 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
   position: absolute;
   z-index: 1;
   border-radius: 50%;
-  filter: blur(110px);
+  filter: blur(48px);
   pointer-events: none;
   animation: fd-orb-drift 16s ease-in-out infinite alternate;
 }
@@ -7836,7 +7831,6 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
   -webkit-tap-highlight-color: transparent !important;
   user-select: none !important;
   -webkit-user-select: none !important;
-  will-change: color, background-color, border-color;
   transition: transform 0.15s ease;
 }
 .hamburger-btn::before {
@@ -7859,7 +7853,6 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
   background: currentColor;
   transform-origin: center;
   pointer-events: none !important;
-  will-change: transform, opacity;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -7915,8 +7908,6 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateZ(0);
-  will-change: opacity;
   transition:
     opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0s linear 0.18s;
@@ -7956,7 +7947,6 @@ body.splash-active .hero-master-wrapper .hero-spark::after {
 .mobile-menu-footer {
   opacity: 0;
   transform: translateY(10px);
-  will-change: opacity, transform;
   transition:
     opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -10788,7 +10778,10 @@ html.is-resizing *::after {
    ========================================================================== */
 [data-anim-scope].is-offscreen,
 [data-anim-scope].is-offscreen *,
-.hero-wrapper.is-offscreen * {
+.hero-wrapper.is-offscreen *,
+html.is-tab-hidden [data-anim-scope],
+html.is-tab-hidden [data-anim-scope] *,
+html.is-tab-hidden .hero-wrapper * {
   animation-play-state: paused !important;
 }
 

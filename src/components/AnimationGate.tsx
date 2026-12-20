@@ -37,7 +37,17 @@ export default function AnimationGate() {
       io.observe(el);
     });
 
-    return () => io.disconnect();
+    const syncTabVisibility = () => {
+      document.documentElement.classList.toggle("is-tab-hidden", document.hidden);
+    };
+    syncTabVisibility();
+    document.addEventListener("visibilitychange", syncTabVisibility);
+
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncTabVisibility);
+      document.documentElement.classList.remove("is-tab-hidden");
+    };
   }, []);
 
   return null;
