@@ -23,7 +23,11 @@ import {
   RiArrowRightUpLine,
   RiInboxArchiveLine,
   RiMenuLine,
+  RiRadarLine,
+  RiRobot2Line,
 } from "react-icons/ri";
+import LeadHunterPanel from "@/components/admin/LeadHunterPanel";
+import HuginnSystemPanel from "@/components/admin/HuginnSystemPanel";
 
 interface Submission {
   id: string;
@@ -80,8 +84,8 @@ function AdminDashboardContent() {
   const searchParams = useSearchParams();
   const initialTab = (searchParams?.get("tab") as any) || "overview";
   const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "leads" | "calls" | "analytics" | "database">(
-    ["overview", "leads", "calls", "analytics", "database"].includes(initialTab) ? initialTab : "overview"
+  const [activeTab, setActiveTab] = useState<"overview" | "leads" | "calls" | "lead_hunter" | "huginn" | "analytics" | "database">(
+    ["overview", "leads", "calls", "lead_hunter", "huginn", "analytics", "database"].includes(initialTab) ? initialTab : "overview"
   );
 
   // Mobile navigation drawer state
@@ -444,6 +448,10 @@ function AdminDashboardContent() {
               </button>
             </div>
 
+            <div className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              CRM &amp; Inquiries
+            </div>
+
             <button
               onClick={() => {
                 setActiveTab("overview");
@@ -504,6 +512,44 @@ function AdminDashboardContent() {
                 </span>
               )}
             </button>
+
+            <div className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              Automation &amp; Growth
+            </div>
+
+            <button
+              onClick={() => {
+                setActiveTab("lead_hunter");
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                activeTab === "lead_hunter"
+                  ? "bg-blue-600 text-white font-semibold shadow-sm shadow-blue-600/30"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              <RiRadarLine className="w-4 h-4 shrink-0" />
+              <span>Lead Hunter</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("huginn");
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                activeTab === "huginn"
+                  ? "bg-blue-600 text-white font-semibold shadow-sm shadow-blue-600/30"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              <RiRobot2Line className="w-4 h-4 shrink-0" />
+              <span>Huginn Engine</span>
+            </button>
+
+            <div className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              System &amp; Traffic
+            </div>
 
             <button
               onClick={() => {
@@ -1145,6 +1191,10 @@ function AdminDashboardContent() {
           )}
 
           {/* TAB 4: ANALYTICS & AUDIENCE */}
+          {activeTab === "lead_hunter" && <LeadHunterPanel />}
+
+          {activeTab === "huginn" && <HuginnSystemPanel />}
+
           {activeTab === "analytics" && (
             <div className="space-y-6 animate-in fade-in duration-200">
               <div>
@@ -1305,6 +1355,26 @@ function AdminDashboardContent() {
         >
           <RiPhoneLine className="w-5 h-5" />
           <span>Calls</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("lead_hunter")}
+          className={`flex flex-col items-center gap-0.5 p-1.5 rounded-lg text-[10px] font-medium transition-colors ${
+            activeTab === "lead_hunter" ? "text-blue-600 font-bold" : "text-slate-500 hover:text-slate-800"
+          }`}
+        >
+          <RiRadarLine className="w-5 h-5" />
+          <span>Hunter</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("huginn")}
+          className={`flex flex-col items-center gap-0.5 p-1.5 rounded-lg text-[10px] font-medium transition-colors ${
+            activeTab === "huginn" ? "text-blue-600 font-bold" : "text-slate-500 hover:text-slate-800"
+          }`}
+        >
+          <RiRobot2Line className="w-5 h-5" />
+          <span>Huginn</span>
         </button>
 
         <button

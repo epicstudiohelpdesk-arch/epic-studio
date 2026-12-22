@@ -25,7 +25,10 @@ export async function POST(request: Request) {
       );
     }
 
-    await createSession(adminUser);
+    const isHttps =
+      request.url.startsWith("https://") ||
+      request.headers.get("x-forwarded-proto") === "https";
+    await createSession(adminUser, isHttps);
 
     return NextResponse.json({
       success: true,

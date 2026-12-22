@@ -62,3 +62,44 @@ model AdminUser {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+model ExternalLead {
+  id           String    @id @default(cuid())
+  source       String
+  title        String
+  url          String    @unique
+  company      String?
+  summary      String?
+  contactEmail String?
+  phone        String?
+  website      String?
+  location     String?
+  competitors  String?
+  isRelevant     Boolean   @default(false)
+  status         String    @default("new")
+  emailedAt      DateTime?
+  emailedSubject String?
+  emailedBody    String?
+  publishedAt    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status])
+  @@index([source])
+  @@index([contactEmail])
+  @@index([createdAt])
+}
+
+model LeadSourceLog {
+  id              String   @id @default(cuid())
+  source          String
+  fetchedCount    Int      @default(0)
+  newCount        Int      @default(0)
+  emailsExtracted Int      @default(0)
+  outreachSent    Int      @default(0)
+  error           String?
+  createdAt       DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([source])
+}

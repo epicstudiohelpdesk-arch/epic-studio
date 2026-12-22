@@ -146,12 +146,15 @@ export function verifySessionToken(token: string): AdminSessionUser | null {
 /**
  * Sets an httpOnly secure cookie containing the signed JWT.
  */
-export async function createSession(user: AdminSessionUser): Promise<string> {
+export async function createSession(
+  user: AdminSessionUser,
+  isHttps: boolean = false
+): Promise<string> {
   const token = createSessionToken(user);
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 7, // 7 days
     path: "/",
