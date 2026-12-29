@@ -11,6 +11,7 @@ import DynamicFavicon from "@/components/DynamicFavicon";
 import SplashScreen from "@/components/SplashScreen";
 import JsonLd from "@/components/seo/JsonLd";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import CookieConsent from "@/components/CookieConsent";
 import { SITE, SITE_URL } from "@/lib/site";
 import {
   organizationNode,
@@ -194,6 +195,7 @@ export default function RootLayout({
         <AnimationGate />
         {children}
         <FloatingFolder />
+        <CookieConsent />
         <AnalyticsTracker />
         {GA_ID && (
           <>

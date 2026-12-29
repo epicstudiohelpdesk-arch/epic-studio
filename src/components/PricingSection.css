@@ -184,23 +184,66 @@
   box-shadow: 0 16px 36px -8px rgba(9, 10, 15, 0.08);
 }
 
-/* Popular Card Highlight (Middle Card — Most Demanded) */
+/* Popular Card Highlight (Middle Card — Solid Electric Blue) */
 .prc-minimal-card.is-popular {
-  background: linear-gradient(180deg, rgba(8, 47, 230, 0.045) 0%, #ffffff 34%);
+  background: #082fe6;
+  color: #ffffff;
   border: 2px solid #082fe6;
   transform: translateY(-8px);
   box-shadow:
-    0 20px 44px -12px rgba(8, 47, 230, 0.18),
-    0 4px 16px rgba(8, 47, 230, 0.08);
+    0 24px 52px -12px rgba(8, 47, 230, 0.42),
+    0 6px 20px rgba(8, 47, 230, 0.22);
   z-index: 2;
 }
 
 .prc-minimal-card.is-popular:hover {
   transform: translateY(-12px);
   box-shadow:
-    0 28px 56px -12px rgba(8, 47, 230, 0.24),
-    0 8px 20px rgba(8, 47, 230, 0.12);
-  border-color: #0526bd;
+    0 30px 60px -12px rgba(8, 47, 230, 0.5),
+    0 10px 24px rgba(8, 47, 230, 0.26);
+  border-color: #082fe6;
+}
+
+.prc-minimal-card.is-popular .prc-card-title,
+.prc-minimal-card.is-popular .prc-card-price {
+  color: #ffffff;
+}
+
+.prc-minimal-card.is-popular .prc-card-tagline,
+.prc-minimal-card.is-popular .prc-card-period,
+.prc-minimal-card.is-popular .prc-card-desc,
+.prc-minimal-card.is-popular .prc-checklist-heading,
+.prc-minimal-card.is-popular .prc-card-checklist li {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.prc-minimal-card.is-popular .prc-card-price-block {
+  border-top-color: rgba(255, 255, 255, 0.16);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.prc-minimal-card.is-popular .prc-card-timeline {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.prc-minimal-card.is-popular .prc-timeline-dot,
+.prc-minimal-card.is-popular .prc-check-bullet {
+  background: #c9ff17;
+  color: #090a0f;
+}
+
+.prc-minimal-card.is-popular .prc-minimal-btn.btn-blue {
+  background: #c9ff17;
+  color: #090a0f;
+  border-color: #c9ff17;
+}
+
+.prc-minimal-card.is-popular .prc-minimal-btn.btn-blue:hover {
+  background: #ffffff;
+  color: #082fe6;
+  border-color: #ffffff;
 }
 
 /* Badge Pill */

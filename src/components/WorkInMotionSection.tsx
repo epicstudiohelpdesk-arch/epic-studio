@@ -164,27 +164,9 @@ export default function WorkInMotionSection() {
               preserveAspectRatio="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <defs>
-                <linearGradient id="wimCrestCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="rgba(0, 0, 0, 0.25)" />
-                  <stop offset="25%" stopColor="rgba(5, 52, 242, 0.45)" />
-                  <stop offset="50%" stopColor="rgba(0, 0, 0, 0.35)" />
-                  <stop offset="75%" stopColor="rgba(5, 52, 242, 0.45)" />
-                  <stop offset="100%" stopColor="rgba(0, 0, 0, 0.25)" />
-                </linearGradient>
-              </defs>
-
               <path
                 d="M 0 90 C 80 90, 150 74, 240 74 C 350 104, 490 104, 576 88 C 660 74, 780 104, 864 104 C 950 104, 1060 74, 1152 74 C 1240 74, 1350 102, 1440 90 L 1440 160 L 0 160 Z"
                 fill="#0534f2"
-              />
-
-              <path
-                d="M 0 90 C 80 90, 150 74, 240 74 C 350 104, 490 104, 576 88 C 660 74, 780 104, 864 104 C 950 104, 1060 74, 1152 74 C 1240 74, 1350 102, 1440 90"
-                stroke="url(#wimCrestCurveGrad)"
-                strokeWidth="1.6"
-                fill="none"
-                opacity="0.4"
               />
             </svg>
           </div>

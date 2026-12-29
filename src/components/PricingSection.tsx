@@ -467,13 +467,11 @@ export default function PricingSection() {
                 key={tier.id}
                 className={`prc-minimal-card ${tier.isPopular ? "is-popular" : ""}`}
               >
-                {/* Popular Pill */}
-                {tier.badge && (
+                {/* Popular Pill (Center Card Only) */}
+                {tier.isPopular && tier.badge && (
                   <div className="prc-card-pill-wrap">
                     <span className="prc-card-pill">
-                      {tier.isPopular && (
-                        <span className="prc-pill-spark" aria-hidden="true">★</span>
-                      )}
+                      <span className="prc-pill-spark" aria-hidden="true">★</span>
                       <span>{tier.badge}</span>
                     </span>
                   </div>

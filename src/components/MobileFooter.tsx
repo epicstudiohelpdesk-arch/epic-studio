@@ -252,7 +252,15 @@ export default function MobileFooter() {
         <div className="mf-legal-links">
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
-          <a href="#">Cookie Settings</a>
+          <a
+            href="#cookie-settings"
+            onClick={(e) => {
+              e.preventDefault();
+              window.dispatchEvent(new CustomEvent("epic:open-cookie-settings"));
+            }}
+          >
+            Cookie Settings
+          </a>
         </div>
       </div>
     </footer>

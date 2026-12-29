@@ -1,0 +1,349 @@
+/* ==========================================================================
+   EPIC STUDIO — BOTTOM-TO-TOP COOKIE CONSENT POPUP
+   ========================================================================== */
+
+.epic-cookie-backdrop {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3600;
+  padding: 0 16px max(18px, env(safe-area-inset-bottom, 18px));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.epic-cookie-card {
+  position: relative;
+  width: min(100%, 580px);
+  background: #ffffff;
+  color: #090a0f;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 64px -12px rgba(9, 10, 15, 0.28),
+    0 6px 20px rgba(9, 10, 15, 0.08);
+  overflow: hidden;
+  pointer-events: auto;
+  transform: translate3d(0, calc(100% + 48px), 0);
+  opacity: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.epic-cookie-card.is-visible {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.epic-cookie-card.is-expanded {
+  width: min(100%, 600px);
+}
+
+.epic-cookie-accent-bar {
+  height: 3.5px;
+  width: 100%;
+  background: linear-gradient(90deg, #082fe6 0%, #3b82f6 65%, #c9ff17 100%);
+}
+
+.epic-cookie-banner,
+.epic-cookie-prefs {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.epic-cookie-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.epic-cookie-icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.epic-cookie-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.epic-cookie-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.epic-cookie-title {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #090a0f;
+}
+
+.epic-cookie-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #082fe6;
+  background: rgba(8, 47, 230, 0.08);
+  border: 1px solid rgba(8, 47, 230, 0.16);
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.epic-cookie-desc {
+  margin: 6px 0 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.epic-cookie-link {
+  color: #082fe6;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.epic-cookie-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.epic-cookie-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.epic-cookie-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.epic-cookie-btn:active {
+  transform: scale(0.97);
+}
+
+.epic-cookie-btn-primary {
+  background: #082fe6;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(8, 47, 230, 0.24);
+}
+
+.epic-cookie-btn-primary:hover {
+  background: #0625b8;
+}
+
+.epic-cookie-btn-secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.epic-cookie-btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.epic-cookie-prefs-link {
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.epic-cookie-prefs-link:hover {
+  color: #090a0f;
+}
+
+/* Preferences Panel */
+.epic-cookie-prefs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.epic-cookie-prefs-kicker {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #082fe6;
+  margin-bottom: 3px;
+}
+
+.epic-cookie-close-x {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.epic-cookie-categories {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.epic-cookie-cat-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  cursor: pointer;
+}
+
+.epic-cookie-cat-row:last-child {
+  border-bottom: none;
+}
+
+.epic-cookie-cat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.epic-cookie-cat-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #090a0f;
+}
+
+.epic-cookie-cat-desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.epic-cookie-always-on {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #082fe6;
+  background: rgba(8, 47, 230, 0.08);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+/* Custom iOS-style Toggle Switch */
+.epic-cookie-toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.epic-cookie-toggle-ui {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.epic-cookie-toggle-ui::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.epic-cookie-toggle-input:checked + .epic-cookie-toggle-ui {
+  background: #082fe6;
+}
+
+.epic-cookie-toggle-input:checked + .epic-cookie-toggle-ui::after {
+  transform: translateX(18px);
+}
+
+@media (max-width: 520px) {
+  .epic-cookie-backdrop {
+    padding: 0 10px max(12px, env(safe-area-inset-bottom, 12px));
+  }
+  .epic-cookie-banner,
+  .epic-cookie-prefs {
+    padding: 16px;
+    gap: 12px;
+  }
+  .epic-cookie-icon-wrap {
+    width: 42px;
+    height: 42px;
+  }
+  .epic-cookie-icon-wrap svg {
+    width: 32px;
+    height: 32px;
+  }
+  .epic-cookie-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .epic-cookie-btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .epic-cookie-prefs-link {
+    align-self: center;
+  }
+}
