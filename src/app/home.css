@@ -1657,6 +1657,445 @@
 .wim-footer-link svg { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
 .wim-footer-link:hover svg { transform: translateX(5px); }
 
+/* =====================================================================
+   03 // MOCKUPS CAROUSEL STAGE: <  [LEFT]  [CENTER]  [RIGHT]  >
+   ===================================================================== */
+.wim-carousel-shell {
+  position: relative;
+  margin-top: clamp(24px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wim-carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 33vw, 468px);
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+
+.wim-carousel-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 920px);
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.wim-carousel-slide.is-center {
+  transform: translate3d(-50%, -50%, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+  opacity: 1;
+  visibility: visible;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.wim-carousel-slide.is-left {
+  transform: translate3d(calc(-50% - min(54vw, 740px)), -59%, 0) rotateY(16deg) rotateZ(2.8deg) scale(0.52);
+  opacity: 0.24;
+  visibility: visible;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.wim-carousel-slide.is-right {
+  transform: translate3d(calc(-50% + min(54vw, 740px)), -59%, 0) rotateY(-16deg) rotateZ(-2.8deg) scale(0.52);
+  opacity: 0.24;
+  visibility: visible;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.wim-carousel-slide.is-hidden {
+  transform: translate3d(-50%, -66%, 0) scale(0.36);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 0;
+  pointer-events: none;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.72s;
+}
+
+.wim-carousel-slide.is-left:hover,
+.wim-carousel-slide.is-right:hover {
+  opacity: 0.46;
+}
+
+.wim-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #c9ff17;
+  border: 1px solid #c9ff17;
+  color: #090a0f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(201, 255, 23, 0.28);
+  transition:
+    background 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wim-carousel-arrow:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #082fe6;
+  box-shadow:
+    0 14px 32px rgba(255, 255, 255, 0.32),
+    0 0 0 4px rgba(201, 255, 23, 0.35);
+}
+
+.wim-arrow-prev:hover {
+  transform: translateY(-50%) translateX(-3px) scale(1.08);
+}
+
+.wim-arrow-next:hover {
+  transform: translateY(-50%) translateX(3px) scale(1.08);
+}
+
+.wim-carousel-arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.wim-arrow-prev {
+  left: clamp(-14px, -1vw, 8px);
+}
+
+.wim-arrow-next {
+  right: clamp(-14px, -1vw, 8px);
+}
+
+.wim-mockups-stage {
+  --wim-mockup-h: clamp(300px, 31vw, 440px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.wim-browser-mockup {
+  flex: 0 1 680px;
+  min-width: 0;
+  height: var(--wim-mockup-h);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    12px 14px 0 rgba(3, 18, 86, 0.28),
+    0 28px 64px -16px rgba(2, 10, 48, 0.45);
+  overflow: hidden;
+}
+
+.wim-browser-tabbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 10px 18px 0;
+  background: #dadce0;
+}
+
+.wim-browser-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.wim-browser-controls span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.wim-dot-red { background: #e84855; }
+.wim-dot-amber { background: #f2b705; }
+.wim-dot-green { background: #22a06b; }
+
+.wim-browser-tab-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wim-browser-active-tab {
+  position: relative;
+  width: clamp(160px, 22vw, 230px);
+  height: 30px;
+  background: #f1f3f4;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  min-width: 0;
+}
+
+.wim-browser-tab-favicon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: brightness(0);
+}
+
+.wim-browser-tab-title {
+  flex: 1;
+  min-width: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #202124;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wim-browser-tab-close {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5f6368;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.wim-browser-tab-plus {
+  font-size: 16px;
+  font-weight: 600;
+  color: #5f6368;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.wim-browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 8px 16px;
+  background: #f1f3f4;
+  border-bottom: 1px solid #e2e5e9;
+}
+
+.wim-browser-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #3c4043;
+  flex-shrink: 0;
+}
+
+.wim-browser-address-bar {
+  flex: 1;
+  height: 28px;
+  background: #ffffff;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 5px;
+  min-width: 0;
+  border: 1px solid #e2e5e9;
+}
+
+.wim-browser-site-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f1f3f4;
+  color: #5f6368;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wim-browser-url-link {
+  flex: 1;
+  min-width: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #202124;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+
+.wim-browser-url-link:hover {
+  color: #082fe6;
+  text-decoration: underline;
+}
+
+.wim-browser-search-icon {
+  color: #80868b;
+}
+
+.wim-browser-menu-dots {
+  display: flex;
+  align-items: center;
+  color: #80868b;
+  flex-shrink: 0;
+}
+
+.wim-browser-viewport {
+  flex: 1;
+  background: #ffffff;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.wim-browser-screen-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Right: 1st Front-Facing Mobile Mockup */
+.wim-phone-mockup-wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--wim-mockup-h);
+}
+
+.wim-phone-screen-img {
+  position: absolute;
+  top: 1.5%;
+  left: 3.2%;
+  width: 93.6%;
+  height: 97%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: clamp(18px, 2.3vw, 28px);
+  z-index: 1;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.wim-phone-screen-blank {
+  position: absolute;
+  top: 1.6%;
+  left: 3.4%;
+  width: 93.2%;
+  height: 96.8%;
+  background: #ffffff;
+  border-radius: clamp(18px, 2.2vw, 28px);
+  z-index: 1;
+}
+
+.wim-phone-mockup-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 20px 32px rgba(2, 10, 48, 0.34));
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .wim-carousel-viewport {
+    height: 600px;
+    overflow: hidden;
+  }
+  .wim-carousel-slide.is-left {
+    transform: translate(calc(-50% - 105%), -50%) scale(0.86);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wim-carousel-slide.is-right {
+    transform: translate(calc(-50% + 105%), -50%) scale(0.86);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wim-carousel-arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .wim-arrow-prev { left: 4px; }
+  .wim-arrow-next { right: 4px; }
+  .wim-mockups-stage {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .wim-browser-mockup {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    height: auto;
+  }
+  .wim-browser-viewport {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .wim-phone-mockup-wrap {
+    height: 310px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wim-browser-tabbar {
+    padding: 8px 12px 0;
+    gap: 10px;
+  }
+  .wim-browser-controls span {
+    width: 10px;
+    height: 10px;
+  }
+  .wim-browser-active-tab {
+    width: 100px;
+    height: 26px;
+  }
+  .wim-browser-toolbar {
+    gap: 10px;
+    padding: 7px 10px 7px 12px;
+  }
+  .wim-browser-nav-icons {
+    gap: 7px;
+  }
+  .wim-browser-viewport {
+    height: 240px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wim-live-dot, .ai-flow { animation: none; }}
 
