@@ -938,6 +938,29 @@ function Header() {
               <span className="join-pill-text">Join Us</span>
             </Link>
 
+            {/* Mobile Contact Us Button (replaces Join Us on mobile top bar) */}
+            <Link
+              href="/contact"
+              className={`mobile-contact-pill ${pathname === "/contact" ? "active" : ""}`}
+              aria-label="Contact EPIC Studio"
+            >
+              <span className="mobile-contact-pill-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="13"
+                  height="13"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <span className="mobile-contact-pill-text">Contact Us</span>
+            </Link>
+
             {/* Consultation Button */}
             <Link
               className={`phone-pill ${pathname === "/contact" ? "active" : ""}`}
@@ -1314,265 +1337,336 @@ function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu — Clean Minimalist Sidebar */}
       <div
         ref={mobileMenuPanelRef}
         className={`mobile-menu-panel ${mobileMenuOpen ? "mobile-menu-open" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation Menu"
+        onClick={(e) => {
+          if (e.target === mobileMenuPanelRef.current) {
+            closeMobileMenu();
+          }
+        }}
       >
-        <div className="mobile-menu-inner">
+        <div className="mobile-sidebar-shell">
+          <div className="mobile-menu-inner">
+            {/* Sidebar Top Bar: Logo Circle + Name/Handle + Close */}
+            <div className="mobile-sidebar-topbar">
+              <Link
+                href="/"
+                className="mobile-sidebar-logo-badge"
+                onClick={() => closeMobileMenu()}
+                aria-label="EPIC STUDIO Home"
+              >
+                <img
+                  src="/brand_logo/dark.webp"
+                  alt="EPIC STUDIO"
+                  width={34}
+                  height={34}
+                  className="mobile-sidebar-logo-img"
+                />
+              </Link>
 
-          {/* Upper Official Corporate Header Banner */}
-          <div className="mobile-menu-header-banner">
-            <div className="mobile-banner-eyebrow">
-              <span>EPIC STUDIO</span>
-              <span className="mobile-eyebrow-dot">•</span>
-              <span>ENTERPRISE TECHNOLOGY & CONSULTING</span>
-            </div>
-            <h2 className="mobile-banner-headline">
-              Multidisciplinary Software & Solutions
-            </h2>
-            <p className="mobile-banner-desc">
-              Access specialized engineering units, cloud solution frameworks, sector expertise, and corporate case studies.
-            </p>
-            <div className="mobile-banner-metrics">
-              <span className="mobile-metric-pill">8 Engineering Units</span>
-              <span className="mobile-metric-pill">10 Solutions</span>
-              <span className="mobile-metric-pill">11 Sectors</span>
-            </div>
-          </div>
+              <div className="mobile-sidebar-brand-meta">
+                <span className="mobile-sidebar-brand-name">EPIC STUDIO</span>
+                <span className="mobile-sidebar-brand-sub">Multidisciplinary Tech &amp; Design</span>
+              </div>
 
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            {NAV_TABS.map((item) => {
-              const isOpen = mobileOpenTab === item.key;
-              return (
-                <div key={item.key} className={`mobile-nav-item ${isOpen ? "open" : ""}`}>
-                  <button
-                    className="mobile-nav-toggle"
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => toggleMobileTab(item.key)}
-                  >
-                    <span className="mobile-nav-toggle-left">
-                      <span className="mobile-nav-title">{item.label}</span>
+              <button
+                type="button"
+                className="mobile-sidebar-close-btn"
+                onClick={() => closeMobileMenu()}
+                aria-label="Close navigation menu"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="mobile-sidebar-divider" aria-hidden="true" />
+
+            <nav className="mobile-nav" aria-label="Mobile navigation">
+              {/* Home Link */}
+              <div className={`mobile-nav-item ${!mobileOpenTab && pathname === "/" ? "is-sidebar-active" : ""}`}>
+                <Link
+                  href="/"
+                  className="mobile-nav-btn mobile-nav-direct-link"
+                  onClick={() => closeMobileMenu()}
+                >
+                  <span className="mobile-nav-toggle-left">
+                    <span className="mobile-nav-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill={!mobileOpenTab && pathname === "/" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 0 1 3 20z" />
+                      </svg>
                     </span>
-                    <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                      <span className="mobile-nav-count">{item.count}</span>
-                      <span className="mobile-chevron" aria-hidden="true">
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="14"
-                          height="14"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </span>
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="mobile-nav-sub">
-                      {item.key === "Divisions" && (
-                        <ul className="mobile-sub-list">
-                          {DIVISIONS_DATA.map((d) => (
-                            <li key={d.name}>
-                              <a href="#" className="mobile-sub-link" onClick={openExpertModal}>
-                                <span>
-                                  <span className="mobile-sub-name">{d.name}</span>
-                                  <span className="mobile-sub-desc">{d.desc}</span>
-                                </span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {item.key === "Solutions" && (
-                        <ul className="mobile-sub-list">
-                          {SOLUTIONS_DATA.map((s) => (
-                            <li key={s.name}>
-                              <a href="#" className="mobile-sub-link" onClick={openExpertModal}>
-                                <span>
-                                  <span className="mobile-sub-name">{s.name}</span>
-                                  <span className="mobile-sub-desc">{s.desc}</span>
-                                </span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {item.key === "Industries" && (
-                        <ul className="mobile-sub-list mobile-sub-list-compact">
-                          {INDUSTRIES_LIST.map((ind) => (
-                            <li key={ind.name}>
-                              <a href="#" className="mobile-sub-link" onClick={openExpertModal}>
-                                <span>
-                                  <span className="mobile-sub-name">{ind.name}</span>
-                                  <span className="mobile-sub-tag">{ind.tag}</span>
-                                </span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            {/* Standalone Direct Work Button for Mobile */}
-            <div className="mobile-nav-item">
-              <Link
-                href="/work"
-                className={`mobile-nav-btn mobile-nav-direct-link ${pathname === "/work" ? "is-active" : ""}`}
-                onClick={() => closeMobileMenu()}
-              >
-                <span className="mobile-nav-toggle-left">
-                  <span className="mobile-nav-title">Work</span>
-                </span>
-                <span className="mobile-direct-arrow">→</span>
-              </Link>
-            </div>
-
-            {/* Standalone Direct Domains Button for Mobile */}
-            <div className="mobile-nav-item">
-              <Link
-                href="/domains"
-                className={`mobile-nav-btn mobile-nav-direct-link ${pathname === "/domains" ? "is-active" : ""}`}
-                onClick={() => closeMobileMenu()}
-              >
-                <span className="mobile-nav-toggle-left">
-                  <span className="mobile-nav-title">Domains</span>
-                </span>
-                <span className="mobile-direct-arrow">→</span>
-              </Link>
-            </div>
-
-            {/* Standalone Direct Talk with Expert Button for Mobile */}
-            <div className="mobile-nav-item">
-              <Link
-                href="/contact"
-                className={`mobile-nav-btn mobile-nav-direct-link ${pathname === "/contact" ? "is-active" : ""}`}
-                onClick={() => closeMobileMenu()}
-              >
-                <span className="mobile-nav-toggle-left">
-                  <span className="mobile-nav-title">Talk with Expert</span>
-                </span>
-                <span className="mobile-direct-arrow">→</span>
-              </Link>
-            </div>
-          </nav>
-
-          {/* Official Enterprise Mobile Menu Footer */}
-          <div className="mobile-menu-footer">
-            <div className="mobile-footer-actions">
-              <Link
-                href="/join"
-                className="mobile-join-btn"
-                onClick={() => closeMobileMenu()}
-                aria-label="Join EPIC Studio"
-              >
-                <span className="mobile-join-left">
-                  <span className="mobile-join-icon">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <line x1="19" y1="8" x2="19" y2="14" />
-                      <line x1="22" y1="11" x2="16" y2="11" />
-                    </svg>
+                    <span className="mobile-nav-title">Home</span>
                   </span>
-                  <span>Join Us · Careers & Talent</span>
-                </span>
-                <span className="mobile-join-badge">Hiring</span>
-              </Link>
+                </Link>
+              </div>
 
+              {NAV_TABS.map((item) => {
+                const isOpen = mobileOpenTab === item.key;
+                const shortCount = item.count.split(" ")[0];
+                return (
+                  <div key={item.key} className={`mobile-nav-item ${isOpen ? "open is-sidebar-active" : ""}`}>
+                    <button
+                      className="mobile-nav-toggle"
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleMobileTab(item.key)}
+                    >
+                      <span className="mobile-nav-toggle-left">
+                        <span className="mobile-nav-icon" aria-hidden="true">
+                          {item.key === "Divisions" && (
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
+                              <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
+                              <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
+                              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
+                            </svg>
+                          )}
+                          {item.key === "Solutions" && (
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                              <polyline points="2 17 12 22 22 17" />
+                              <polyline points="2 12 12 17 22 12" />
+                            </svg>
+                          )}
+                          {item.key === "Industries" && (
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M3 21h18" />
+                              <path d="M5 21V7l7-4v18" />
+                              <path d="M19 21V11l-7-4" />
+                              <path d="M9 9v.01M9 13v.01M9 17v.01" />
+                            </svg>
+                          )}
+                        </span>
+                        <span className="mobile-nav-title">{item.label}</span>
+                      </span>
+                      <span className="mobile-nav-right-meta">
+                        <span className="mobile-nav-count">{shortCount}</span>
+                        <span className="mobile-chevron" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <polyline points="6 9 12 15 18 9" />
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+
+                    {isOpen && (
+                      <div className="mobile-nav-sub">
+                        {item.key === "Divisions" && (
+                          <ul className="mobile-sub-list">
+                            {DIVISIONS_DATA.map((d) => (
+                              <li key={d.name}>
+                                <a href="#" className="mobile-sub-link" onClick={openExpertModal}>
+                                  <span>
+                                    <span className="mobile-sub-name">{d.name}</span>
+                                    <span className="mobile-sub-desc">{d.desc}</span>
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.key === "Solutions" && (
+                          <ul className="mobile-sub-list">
+                            {SOLUTIONS_DATA.map((s) => (
+                              <li key={s.name}>
+                                <a href="#" className="mobile-sub-link" onClick={openExpertModal}>
+                                  <span>
+                                    <span className="mobile-sub-name">{s.name}</span>
+                                    <span className="mobile-sub-desc">{s.desc}</span>
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {item.key === "Industries" && (
+                          <ul className="mobile-sub-list mobile-sub-list-compact">
+                            {INDUSTRIES_LIST.map((ind) => (
+                              <li key={ind.name}>
+                                <a href="#" className="mobile-sub-link" onClick={openExpertModal}>
+                                  <span>
+                                    <span className="mobile-sub-name">{ind.name}</span>
+                                    <span className="mobile-sub-tag">{ind.tag}</span>
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Standalone Direct Work Button for Mobile */}
+              <div className={`mobile-nav-item ${!mobileOpenTab && pathname === "/work" ? "is-sidebar-active" : ""}`}>
+                <Link
+                  href="/work"
+                  className="mobile-nav-btn mobile-nav-direct-link"
+                  onClick={() => closeMobileMenu()}
+                >
+                  <span className="mobile-nav-toggle-left">
+                    <span className="mobile-nav-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2.5" />
+                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                        <path d="M2 13h20" />
+                      </svg>
+                    </span>
+                    <span className="mobile-nav-title">Work</span>
+                  </span>
+                </Link>
+              </div>
+
+              {/* Standalone Direct Domains Button for Mobile */}
+              <div className={`mobile-nav-item ${!mobileOpenTab && pathname === "/domains" ? "is-sidebar-active" : ""}`}>
+                <Link
+                  href="/domains"
+                  className="mobile-nav-btn mobile-nav-direct-link"
+                  onClick={() => closeMobileMenu()}
+                >
+                  <span className="mobile-nav-toggle-left">
+                    <span className="mobile-nav-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="9.5" />
+                        <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 3.8 9.5 14.5 14.5 0 0 1-3.8 9.5 14.5 14.5 0 0 1-3.8-9.5A14.5 14.5 0 0 1 12 2.5z" />
+                      </svg>
+                    </span>
+                    <span className="mobile-nav-title">Domains</span>
+                  </span>
+                </Link>
+              </div>
+
+              <div className="mobile-sidebar-divider" aria-hidden="true" />
+
+              {/* Standalone Direct Talk with Expert Button for Mobile */}
+              <div className={`mobile-nav-item ${!mobileOpenTab && pathname === "/contact" ? "is-sidebar-active" : ""}`}>
+                <Link
+                  href="/contact"
+                  className="mobile-nav-btn mobile-nav-direct-link"
+                  onClick={() => closeMobileMenu()}
+                >
+                  <span className="mobile-nav-toggle-left">
+                    <span className="mobile-nav-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                    </span>
+                    <span className="mobile-nav-title">Talk with Expert</span>
+                  </span>
+                </Link>
+              </div>
+
+              {/* Join Us Link */}
+              <div className={`mobile-nav-item ${!mobileOpenTab && pathname === "/join" ? "is-sidebar-active" : ""}`}>
+                <Link
+                  href="/join"
+                  className="mobile-nav-btn mobile-nav-direct-link"
+                  onClick={() => closeMobileMenu()}
+                >
+                  <span className="mobile-nav-toggle-left">
+                    <span className="mobile-nav-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M19 8v6M22 11h-6" />
+                      </svg>
+                    </span>
+                    <span className="mobile-nav-title">Join Us</span>
+                  </span>
+                  <span className="mobile-join-dot-badge">Hiring</span>
+                </Link>
+              </div>
+            </nav>
+
+            {/* Clean Sidebar Footer */}
+            <div className="mobile-menu-footer">
               <Link
                 href="/contact"
                 className="mobile-consult-btn"
                 onClick={() => closeMobileMenu()}
               >
                 <span className="mobile-consult-title">
-                  <span className="mobile-consult-dot" />
-                  <span>Book Executive Consultation</span>
-                </span>
-                <span className="mobile-consult-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2.5" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
                   </svg>
+                  <span>Book Consultation</span>
                 </span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </Link>
-            </div>
 
-            <div className="mobile-footer-info-card">
-              <div className="mobile-footer-info-row">
+              <div className="mobile-footer-links">
                 <a href="mailto:epicstudiohelpdesk@gmail.com" className="mobile-info-pill">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2.5" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                   <span>epicstudiohelpdesk@gmail.com</span>
                 </a>
-                <a href="tel:+916291773811" className="mobile-info-pill">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                  <span>+91 62917 73811</span>
-                </a>
-              </div>
-
-              <div className="mobile-footer-hubs-socials">
-                <span className="mobile-hubs-text">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
-                  </svg>
-                  Kolkata • San Francisco • London • Singapore
-                </span>
-                <div className="mobile-social-pills">
-                  <a
-                    href="https://www.instagram.com/epic_studio.2024"
-                    className="mobile-social-icon"
-                    aria-label="EPIC STUDIO on Instagram"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                <div className="mobile-footer-bottom-row">
+                  <a href="tel:+916291773811" className="mobile-info-pill">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
+                    <span>+91 62917 73811</span>
                   </a>
-                  <a
-                    href="https://www.linkedin.com/in/epic-studio-630a97341"
-                    className="mobile-social-icon"
-                    aria-label="EPIC STUDIO on LinkedIn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
-                    </svg>
-                  </a>
+                  <div className="mobile-social-pills">
+                    <a
+                      href="https://www.instagram.com/epic_studio.2024"
+                      className="mobile-social-icon"
+                      aria-label="EPIC STUDIO on Instagram"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/epic-studio-630a97341"
+                      className="mobile-social-icon"
+                      aria-label="EPIC STUDIO on LinkedIn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/>
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <div className="mobile-menu-bottom-bar">
-              <span>© 2026 EPIC STUDIO Inc. All rights reserved.</span>
             </div>
           </div>
         </div>

@@ -50,11 +50,6 @@ export default function DiwaliPoster({ onClaim }: DiwaliPosterProps) {
           <span className="journal-offer-off-tag">OFF</span>
         </div>
 
-        {/* DIWALI SPECIAL positioned directly below the large 50% textual */}
-        <div className="journal-diwali-special-text">
-          DIWALI SPECIAL
-        </div>
-
         <div className="journal-offer-divider" />
 
         <p className="journal-offer-desc">
@@ -68,7 +63,7 @@ export default function DiwaliPoster({ onClaim }: DiwaliPosterProps) {
       <div className="journal-footer-bar">
         {/* Bottom Left Handle */}
         <div className="journal-handle-block">
-          <span className="journal-handle-text">@epicstudio.in</span>
+          <span className="journal-handle-text">@epic-studio.in</span>
           <span className="journal-handle-sub">DESIGN · DEVELOP · SCALE</span>
         </div>
 

@@ -33,15 +33,83 @@
 }
 
 /* =====================================================================
-   03 // THE WORK IN MOTION — electric blue interactive stage
+   03 // THE WORK IN MOTION — Skyline Bridge & electric blue stage
    ===================================================================== */
+.wim-skyline-bridge {
+  position: relative;
+  z-index: 1;
+  background: #f8f9fa;
+  padding-top: 40px;
+  margin-bottom: calc(-1 * clamp(120px, 13.5vw, 164px) + 18px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wim-skyline-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: wimCityScroll 44s linear infinite;
+}
+
+.wim-skyline-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.wim-skyline-tile {
+  width: clamp(400px, 36vw, 540px);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.wim-skyline-img {
+  display: block;
+  width: 109.2%;
+  max-width: none;
+  height: auto;
+  margin-left: -4.6%;
+  margin-top: -14%;
+  margin-bottom: -21%;
+  user-select: none;
+}
+
+@keyframes wimCityScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wim-skyline-track {
+    animation: none;
+  }
+}
+
 .wim-section {
-  background:
-    radial-gradient(circle at 82% 12%, rgba(201, 255, 23, 0.14), transparent 20rem),
-    linear-gradient(135deg, #0534f2 0%, #082fe6 55%, #031c9e 100%);
+  position: relative;
+  z-index: 2;
+  background: transparent;
   color: #f8f8f2;
   padding: clamp(124px, 13vw, 168px) clamp(24px, 5vw, 86px) clamp(84px, 9vw, 128px);
   overflow-x: clip;
+}
+
+.wim-blue-backdrop {
+  position: absolute;
+  top: calc(clamp(120px, 13.5vw, 164px) - 2px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(201, 255, 23, 0.14), transparent 20rem),
+    linear-gradient(180deg, #0534f2 0%, #082fe6 55%, #031c9e 100%);
 }
 
 /* =====================================================================
@@ -133,8 +201,8 @@
   width: 100%;
   height: 100%;
   display: block;
-  color: #000000;
-  filter: none;
+  color: #c9ff17;
+  filter: drop-shadow(0 2px 8px rgba(9, 10, 15, 0.45));
   animation: none;
 }
 
@@ -262,7 +330,10 @@
 
 .wim-grid-bg {
   position: absolute;
-  inset: 0;
+  top: clamp(118px, 13.5vw, 162px);
+  left: 0;
+  right: 0;
+  bottom: 0;
   pointer-events: none;
   z-index: 0;
   background-image:

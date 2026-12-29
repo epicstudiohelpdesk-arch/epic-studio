@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import useRevealOnScroll from "./useRevealOnScroll";
-import AshokaChakra from "./AshokaChakra";
 
 type ModeId = "web" | "mobile" | "ai" | "brand" | "social" | "product";
 
@@ -191,73 +190,74 @@ export default function WorkInMotionSection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="wim-section" data-anim-scope
-      id="work-in-motion"
-      aria-labelledby="wim-title"
-    >
-      {/* Organic Uneven Top Edge with Atmospheric Blend & Rolling Ashoka Chakra */}
-      <div className="wim-top-edge-wrapper" aria-hidden="true">
-        {/* Soft atmospheric gradient blend */}
-        <div className="wim-edge-mist-blend" />
-
-        {/* Sculpted organic wave contour */}
-        <div className="wim-uneven-edge-svg-wrap">
-          <svg
-            className="wim-uneven-edge-svg"
-            viewBox="0 0 1440 160"
-            fill="none"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient id="wimAtmosphericGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#f8f9fa" stopOpacity="0.95" />
-                <stop offset="55%" stopColor="#f8f9fa" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#0534f2" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="wimCrestCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgba(0, 0, 0, 0.25)" />
-                <stop offset="25%" stopColor="rgba(5, 52, 242, 0.45)" />
-                <stop offset="50%" stopColor="rgba(0, 0, 0, 0.35)" />
-                <stop offset="75%" stopColor="rgba(5, 52, 242, 0.45)" />
-                <stop offset="100%" stopColor="rgba(0, 0, 0, 0.25)" />
-              </linearGradient>
-            </defs>
-
-            {/* Atmospheric secondary wave extension */}
-            <path
-              d="M 0 0 L 1440 0 L 1440 110 C 1340 144, 1220 90, 1152 90 C 1070 90, 930 146, 864 146 C 790 146, 650 88, 576 118 C 500 150, 340 150, 230 90 C 140 90, 60 110, 0 110 Z"
-              fill="url(#wimAtmosphericGrad)"
-            />
-
-            {/* Primary sculpted uneven wave filled with preceding section background #f8f9fa */}
-            <path
-              d="M 0 0 L 1440 0 L 1440 96 C 1340 130, 1220 76, 1152 76 C 1070 76, 930 132, 864 132 C 790 132, 650 74, 576 104 C 500 136, 340 136, 230 76 C 140 76, 60 96, 0 96 Z"
-              fill="#f8f9fa"
-            />
-
-            {/* Distinct curved boundary path traced along the wave */}
-            <path
-              d="M 0 96 C 60 96, 140 76, 230 76 C 340 136, 500 136, 576 104 C 650 74, 790 132, 864 132 C 930 132, 1070 76, 1152 76 C 1220 76, 1340 130, 1440 96"
-              stroke="url(#wimCrestCurveGrad)"
-              strokeWidth="1.6"
-              fill="none"
-              opacity="0.4"
-            />
-          </svg>
-        </div>
-
-        {/* Rolling Black Ashoka Chakra motioning above the curved path */}
-        <div className="wim-chakra-conduit">
-          <div className="wim-chakra-runner">
-            <div className="wim-chakra-spinner">
-              <AshokaChakra size="100%" color="#000000" className="wim-chakra-svg" />
+    <>
+      {/* City Skyline Bridge anchored above 03 // THE WORK IN MOTION */}
+      <div className="wim-skyline-bridge" aria-hidden="true">
+        <div className="wim-skyline-track">
+          {[0, 1].map((groupIdx) => (
+            <div key={groupIdx} className="wim-skyline-group">
+              {[0, 1, 2, 3].map((tileIdx) => (
+                <div key={tileIdx} className="wim-skyline-tile">
+                  <img
+                    src="/city-skyline.png"
+                    alt=""
+                    className="wim-skyline-img"
+                    loading="eager"
+                  />
+                </div>
+              ))}
             </div>
-          </div>
+          ))}
         </div>
       </div>
+
+      <section
+        ref={sectionRef}
+        className="wim-section" data-anim-scope
+        id="work-in-motion"
+        aria-labelledby="wim-title"
+      >
+        {/* Seamless Electric Blue Backdrop below the top wave */}
+        <div className="wim-blue-backdrop" aria-hidden="true" />
+
+        {/* Organic Uneven Top Edge with Atmospheric Blend & Rolling Ashoka Chakra */}
+        <div className="wim-top-edge-wrapper" aria-hidden="true">
+          {/* Sculpted organic wave contour (filled below the curve so skyline sits behind it) */}
+          <div className="wim-uneven-edge-svg-wrap">
+            <svg
+              className="wim-uneven-edge-svg"
+              viewBox="0 0 1440 160"
+              fill="none"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="wimCrestCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="rgba(0, 0, 0, 0.25)" />
+                  <stop offset="25%" stopColor="rgba(5, 52, 242, 0.45)" />
+                  <stop offset="50%" stopColor="rgba(0, 0, 0, 0.35)" />
+                  <stop offset="75%" stopColor="rgba(5, 52, 242, 0.45)" />
+                  <stop offset="100%" stopColor="rgba(0, 0, 0, 0.25)" />
+                </linearGradient>
+              </defs>
+
+              {/* Primary sculpted electric-blue wave filling below the crest */}
+              <path
+                d="M 0 90 C 80 90, 150 74, 240 74 C 350 104, 490 104, 576 88 C 660 74, 780 104, 864 104 C 950 104, 1060 74, 1152 74 C 1240 74, 1350 102, 1440 90 L 1440 160 L 0 160 Z"
+                fill="#0534f2"
+              />
+
+              {/* Distinct curved boundary path traced along the wave */}
+              <path
+                d="M 0 90 C 80 90, 150 74, 240 74 C 350 104, 490 104, 576 88 C 660 74, 780 104, 864 104 C 950 104, 1060 74, 1152 74 C 1240 74, 1350 102, 1440 90"
+                stroke="url(#wimCrestCurveGrad)"
+                strokeWidth="1.6"
+                fill="none"
+                opacity="0.4"
+              />
+            </svg>
+          </div>
+        </div>
 
       <div className="wim-grid-bg" aria-hidden="true" />
       <span className="wim-ring wim-ring-a" aria-hidden="true" />
@@ -270,10 +270,6 @@ export default function WorkInMotionSection() {
         <header className="wim-header" data-reveal>
           <div className="wim-label-row">
             <span className="wim-section-label">03 // THE WORK IN MOTION</span>
-            <span className="wim-live-pill">
-              <i className="wim-live-dot" aria-hidden="true" />
-              LIVE SYSTEMS — NOT SCREENSHOTS
-            </span>
           </div>
 
           <h2 id="wim-title" className="wim-headline">
@@ -753,5 +749,6 @@ export default function WorkInMotionSection() {
         </footer>
       </div>
     </section>
+    </>
   );
 }
