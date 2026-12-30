@@ -81,7 +81,7 @@ export default function SplashScreen() {
   }, []);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || isAdmin || hasSeenSplashInSession()) return;
 
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("data-splash-active", "true");

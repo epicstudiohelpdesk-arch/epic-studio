@@ -25,9 +25,11 @@ import {
   RiMenuLine,
   RiRadarLine,
   RiRobot2Line,
+  RiUserFollowLine,
 } from "react-icons/ri";
 import LeadHunterPanel from "@/components/admin/LeadHunterPanel";
 import HuginnSystemPanel from "@/components/admin/HuginnSystemPanel";
+import VisitorsPanel from "@/components/admin/VisitorsPanel";
 
 interface Submission {
   id: string;
@@ -84,8 +86,8 @@ function AdminDashboardContent() {
   const searchParams = useSearchParams();
   const initialTab = (searchParams?.get("tab") as any) || "overview";
   const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "leads" | "calls" | "lead_hunter" | "huginn" | "analytics" | "database">(
-    ["overview", "leads", "calls", "lead_hunter", "huginn", "analytics", "database"].includes(initialTab) ? initialTab : "overview"
+  const [activeTab, setActiveTab] = useState<"overview" | "leads" | "calls" | "lead_hunter" | "huginn" | "analytics" | "visitors" | "database">(
+    ["overview", "leads", "calls", "lead_hunter", "huginn", "analytics", "visitors", "database"].includes(initialTab) ? initialTab : "overview"
   );
 
   // Mobile navigation drawer state
@@ -564,6 +566,21 @@ function AdminDashboardContent() {
             >
               <RiBarChartBoxLine className="w-4 h-4 shrink-0" />
               <span>Traffic & Visitors</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab("visitors");
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                activeTab === "visitors"
+                  ? "bg-blue-600 text-white font-semibold shadow-sm shadow-blue-600/30"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              <RiUserFollowLine className="w-4 h-4 shrink-0" />
+              <span>Visitor Footprints</span>
             </button>
 
             <button
@@ -1194,6 +1211,8 @@ function AdminDashboardContent() {
           {activeTab === "lead_hunter" && <LeadHunterPanel />}
 
           {activeTab === "huginn" && <HuginnSystemPanel />}
+
+          {activeTab === "visitors" && <VisitorsPanel />}
 
           {activeTab === "analytics" && (
             <div className="space-y-6 animate-in fade-in duration-200">

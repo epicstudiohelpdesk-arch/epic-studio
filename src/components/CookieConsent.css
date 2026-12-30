@@ -1,36 +1,42 @@
 /* ==========================================================================
-   EPIC STUDIO — BOTTOM-TO-TOP COOKIE CONSENT POPUP
+   EPIC STUDIO — FULL-WIDTH BOTTOM-TO-TOP COOKIE CONSENT BAR
    ========================================================================== */
 
 .epic-cookie-backdrop {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3600;
-  padding: 0 16px max(18px, env(safe-area-inset-bottom, 18px));
+  inset: 0;
+  z-index: 4500;
   display: flex;
+  align-items: flex-end;
   justify-content: center;
+  background: rgba(9, 10, 15, 0);
   pointer-events: none;
+  touch-action: none;
+  transition: background 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.epic-cookie-backdrop.is-visible {
+  background: rgba(9, 10, 15, 0.14);
+  pointer-events: auto;
 }
 
 .epic-cookie-card {
   position: relative;
-  width: min(100%, 580px);
+  width: 100%;
+  max-height: 90dvh;
+  overflow-y: auto;
+  touch-action: auto;
   background: #ffffff;
   color: #090a0f;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: 20px;
-  box-shadow:
-    0 24px 64px -12px rgba(9, 10, 15, 0.28),
-    0 6px 20px rgba(9, 10, 15, 0.08);
-  overflow: hidden;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -20px 60px -10px rgba(9, 10, 15, 0.32);
   pointer-events: auto;
-  transform: translate3d(0, calc(100% + 48px), 0);
-  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  opacity: 0.96;
   transition:
-    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.28s ease;
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease;
   will-change: transform, opacity;
 }
 
@@ -39,19 +45,20 @@
   opacity: 1;
 }
 
-.epic-cookie-card.is-expanded {
-  width: min(100%, 600px);
+.epic-cookie-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 4vw, 52px) max(22px, env(safe-area-inset-bottom, 22px));
 }
 
-.epic-cookie-accent-bar {
-  height: 3.5px;
-  width: 100%;
-  background: linear-gradient(90deg, #082fe6 0%, #3b82f6 65%, #c9ff17 100%);
+.epic-cookie-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.epic-cookie-banner,
 .epic-cookie-prefs {
-  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -59,8 +66,10 @@
 
 .epic-cookie-top-row {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 0;
 }
 
 .epic-cookie-icon-wrap {
@@ -83,7 +92,6 @@
 .epic-cookie-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
 }
@@ -110,11 +118,12 @@
 }
 
 .epic-cookie-desc {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
   line-height: 1.5;
   color: #475569;
+  max-width: 680px;
 }
 
 .epic-cookie-link {
@@ -127,6 +136,14 @@
 .epic-cookie-actions {
   display: flex;
   align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.epic-cookie-prefs-actions {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
@@ -136,18 +153,19 @@
 .epic-cookie-btn-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .epic-cookie-btn {
   border: none;
   border-radius: 10px;
-  padding: 9px 18px;
+  padding: 10px 20px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 
@@ -177,7 +195,7 @@
 .epic-cookie-prefs-link {
   background: transparent;
   border: none;
-  padding: 4px 2px;
+  padding: 6px 4px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12.5px;
   font-weight: 600;
@@ -185,6 +203,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -226,8 +245,8 @@
 }
 
 .epic-cookie-categories {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   overflow: hidden;
@@ -240,12 +259,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 12px 14px;
+  padding: 13px 16px;
   border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
   cursor: pointer;
 }
 
-.epic-cookie-cat-row:last-child {
+.epic-cookie-cat-row:nth-child(2n) {
+  border-right: none;
+}
+
+.epic-cookie-cat-row:nth-last-child(-n + 2) {
   border-bottom: none;
 }
 
@@ -318,13 +342,38 @@
   transform: translateX(18px);
 }
 
-@media (max-width: 520px) {
-  .epic-cookie-backdrop {
-    padding: 0 10px max(12px, env(safe-area-inset-bottom, 12px));
+@media (max-width: 900px) {
+  .epic-cookie-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
   }
-  .epic-cookie-banner,
-  .epic-cookie-prefs {
-    padding: 16px;
+  .epic-cookie-actions {
+    justify-content: flex-end;
+  }
+  .epic-cookie-categories {
+    grid-template-columns: 1fr;
+  }
+  .epic-cookie-cat-row {
+    border-right: none;
+  }
+  .epic-cookie-cat-row:nth-last-child(-n + 2) {
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .epic-cookie-cat-row:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .epic-cookie-card {
+    border-radius: 18px 18px 0 0;
+  }
+  .epic-cookie-inner {
+    padding: 16px 16px max(18px, env(safe-area-inset-bottom, 18px));
+  }
+  .epic-cookie-top-row {
+    align-items: flex-start;
     gap: 12px;
   }
   .epic-cookie-icon-wrap {
@@ -336,14 +385,13 @@
     height: 32px;
   }
   .epic-cookie-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .epic-cookie-btn-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
-  .epic-cookie-prefs-link {
-    align-self: center;
+  .epic-cookie-actions .epic-cookie-prefs-link {
+    grid-column: 1 / -1;
+    order: 3;
+    text-align: center;
   }
 }

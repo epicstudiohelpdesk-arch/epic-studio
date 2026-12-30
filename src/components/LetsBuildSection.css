@@ -9,7 +9,8 @@
   overflow: hidden;
   background: linear-gradient(175deg, #d8ff49 0%, #c9ff17 45%, #bdee00 100%);
   color: #090a0f;
-  padding: clamp(38px, 4.2vw, 56px) clamp(20px, 4vw, 76px);
+  padding: clamp(38px, 4.2vw, 56px) clamp(20px, 4vw, 76px)
+    calc(clamp(38px, 4.2vw, 56px) + 0.16 * clamp(440px, 52vw, 760px));
   border-top: 1px solid rgba(9, 10, 15, 0.12);
 }
 
@@ -41,7 +42,7 @@
 }
 
 .bld-cross-b {
-  bottom: 32px;
+  bottom: calc(28px + 0.16 * clamp(440px, 52vw, 760px));
   right: 3%;
 }
 
@@ -625,7 +626,7 @@
 
 @media (max-width: 640px) {
   .bld-section {
-    padding: 30px 16px;
+    padding: 30px 16px calc(30px + 0.16 * clamp(440px, 52vw, 760px));
   }
 
   .bld-section .contact-grid-3col,

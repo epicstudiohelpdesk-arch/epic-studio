@@ -1,40 +1,50 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import useRevealOnScroll from "./useRevealOnScroll";
 import "./PricingSection.css";
 
 const SERVICE_OPTIONS = [
   {
     id: "WEB DEVELOPMENT",
-    label: "WEB DEVELOPMENT",
-    subtitle: "Web apps, SaaS & custom platforms",
+    label: "Web Development",
+    subtitle: "Business sites, SaaS platforms & AI web apps",
   },
   {
-    id: "MOBILE DEVELOPMENT",
-    label: "MOBILE DEVELOPMENT",
-    subtitle: "Native iOS, Android & cross-platform",
+    id: "MOBILE APPLICATIONS",
+    label: "Mobile Applications",
+    subtitle: "Android, iOS & cross-platform mobile apps",
   },
   {
-    id: "PROMOTION",
-    label: "PROMOTION",
-    subtitle: "Brand growth, SEO & launch campaigns",
+    id: "AI & AUTOMATION",
+    label: "AI & Automation",
+    subtitle: "Chatbots, custom AI agents & RAG workflows",
+  },
+  {
+    id: "CREATIVE & BRANDING",
+    label: "Creative & Branding",
+    subtitle: "Brand identity, UI/UX design & motion video",
+  },
+  {
+    id: "DIGITAL MARKETING",
+    label: "Digital Marketing",
+    subtitle: "SEO, social media, Google & Meta Ads",
   },
 ] as const;
+
 type ServiceOption = (typeof SERVICE_OPTIONS)[number]["id"];
 
 interface TierPlan {
   id: string;
+  code: string;
   name: string;
-  tagline: string;
+  target: string;
   badge?: string;
   isPopular?: boolean;
-  priceSprintINR: string;
-  priceSprintUSD: string;
-  priceMonthlyINR: string;
-  priceMonthlyUSD: string;
-  timelineSprint: string;
-  timelineMonthly: string;
+  price: string;
+  period: string;
+  timeline: string;
   description: string;
   deliverables: string[];
   ctaText: string;
@@ -43,263 +53,377 @@ interface TierPlan {
 const PRICING_BY_SERVICE: Record<ServiceOption, TierPlan[]> = {
   "WEB DEVELOPMENT": [
     {
-      id: "web-mvp",
+      id: "web-launch",
+      code: "PACKAGE 01",
       name: "LAUNCH SITE",
-      tagline: "High-converting web app or brand site for fast launch",
-      badge: "FOUNDER SPRINT",
+      target: "Startups, professionals, local businesses & personal brands",
       isPopular: false,
-      priceSprintINR: "₹24,999",
-      priceSprintUSD: "$349",
-      priceMonthlyINR: "₹49,999",
-      priceMonthlyUSD: "$649",
-      timelineSprint: "10 – 14 Days Delivery",
-      timelineMonthly: "Continuous Monthly Sprints",
+      price: "₹4,999",
+      period: "starting price",
+      timeline: "10–15 working days",
       description:
-        "A production-grade Next.js web application engineered with 60FPS fluid UI, rock-solid auth, cloud hosting, and zero technical debt.",
+        "A fast, responsive, search-ready website built with modern frontend engineering and clean UI/UX.",
       deliverables: [
-        "Production Next.js / React application",
-        "Figma design system & responsive UI/UX",
-        "Supabase / PostgreSQL database & schema",
-        "Authentication & transactional email capture",
-        "Automated Vercel / Cloudflare CI/CD deploy",
-        "100% Code & IP ownership transferred",
-        "14-day complimentary bug warranty",
+        "Up to 5 custom-designed pages",
+        "Next.js / React development & custom UI/UX",
+        "Responsive mobile-first layout",
+        "Contact forms & WhatsApp integration",
+        "Basic on-page SEO, GA4 & Search Console setup",
+        "Performance optimization & domain deployment",
+        "Two revision rounds & 14-day bug warranty",
       ],
-      ctaText: "START WEB SPRINT",
+      ctaText: "START YOUR WEBSITE PROJECT",
     },
     {
       id: "web-growth",
+      code: "PACKAGE 02",
       name: "GROWTH PLATFORM",
-      tagline: "Full-stack SaaS, commerce & custom admin architecture",
-      badge: "MOST DEMANDED",
+      target: "Growing businesses, startups & companies needing custom systems",
+      badge: "MOST POPULAR",
       isPopular: true,
-      priceSprintINR: "₹69,999",
-      priceSprintUSD: "$899",
-      priceMonthlyINR: "₹1,24,999",
-      priceMonthlyUSD: "$1,599",
-      timelineSprint: "3 – 4 Weeks Delivery",
-      timelineMonthly: "Dedicated Engineering Pod",
+      price: "₹23,099",
+      period: "starting price",
+      timeline: "4–6 weeks",
       description:
-        "Complete full-stack web ecosystem with custom APIs, payment gateways, role-based access control, and real-time operational telemetry.",
+        "Full-stack web application with custom backend, role-based access, admin dashboard, and payments.",
       deliverables: [
-        "Full-stack Next.js + Node.js / Go backend",
-        "Custom REST / GraphQL APIs & webhooks",
-        "Payment gateway integration (Stripe / Razorpay)",
-        "Role-Based Access Control (RBAC) & teams",
-        "Custom admin management & analytics console",
-        "Dockerized CI/CD automated pipeline",
-        "Strict Bilateral NDA & IP assignment deed",
-        "30-day post-launch warranty & SLA support",
+        "Full-stack Next.js / React application",
+        "Custom Node.js backend & database architecture",
+        "Authentication, authorization & RBAC",
+        "Custom admin & business analytics dashboard",
+        "REST API & payment gateway integrations",
+        "Email & notification automation + CI/CD pipeline",
+        "Technical documentation & 30-day bug warranty",
       ],
-      ctaText: "BUILD WEB PLATFORM",
+      ctaText: "BUILD YOUR PLATFORM",
     },
     {
-      id: "web-scale",
-      name: "AI & SCALE WEB",
-      tagline: "Autonomous multi-agent workflows & enterprise portals",
-      badge: "SCALE ARCHITECTURE",
+      id: "web-ai-scale",
+      code: "PACKAGE 03",
+      name: "AI & SCALE",
+      target: "Established businesses, enterprises & funded startups",
       isPopular: false,
-      priceSprintINR: "₹1,49,999",
-      priceSprintUSD: "$1,899",
-      priceMonthlyINR: "₹2,49,999",
-      priceMonthlyUSD: "$3,199",
-      timelineSprint: "4 – 6 Weeks Delivery",
-      timelineMonthly: "Continuous AI Systems Retainer",
+      price: "₹31,999",
+      period: "starting price",
+      timeline: "6–12+ weeks",
       description:
-        "Compounding operational leverage with sub-50ms vector retrieval, autonomous multi-model agent orchestration, and distributed queues.",
+        "Advanced digital infrastructure with custom AI agents, RAG pipelines, observability, and cloud scale.",
       deliverables: [
-        "Autonomous agent loops & tool orchestration",
-        "Sub-50ms vector search & RAG (pgvector / Qdrant)",
-        "Multi-model routing (Claude, GPT, Gemini)",
-        "Event-driven background queues (Redis / Inngest)",
-        "Cost guardrails, rate limiting & trace telemetry",
-        "OpenTelemetry & Langfuse observability stack",
-        "Enterprise security audit & IP assignment",
-        "45-day post-launch warranty & model tuning",
+        "Custom AI integrations, assistants & agents",
+        "Multi-model LLM & RAG knowledge-base systems",
+        "Advanced workflow automation & custom APIs",
+        "Enterprise dashboards, portals & access control",
+        "Cloud infrastructure, monitoring & observability",
+        "Security architecture, CI/CD & documentation",
+        "45-day post-launch bug warranty",
       ],
-      ctaText: "ENGINEER AI WEB",
+      ctaText: "ENGINEER YOUR AI SOLUTION",
     },
   ],
-  "MOBILE DEVELOPMENT": [
+  "MOBILE APPLICATIONS": [
     {
-      id: "mob-mvp",
-      name: "MVP APP SPRINT",
-      tagline: "Validate your mobile product fast on iOS or Android",
-      badge: "FOUNDER APP",
+      id: "mob-android",
+      code: "PACKAGE 01",
+      name: "ANDROID MVP",
+      target: "Businesses launching a dedicated Android product",
       isPopular: false,
-      priceSprintINR: "₹39,999",
-      priceSprintUSD: "$499",
-      priceMonthlyINR: "₹69,999",
-      priceMonthlyUSD: "$899",
-      timelineSprint: "2 – 3 Weeks Delivery",
-      timelineMonthly: "Continuous App Sprints",
+      price: "₹25,089",
+      period: "starting price",
+      timeline: "4–6 weeks",
       description:
-        "Sleek, gesture-driven mobile MVP built with React Native / Expo, crisp animations, push notifications, and cloud backend.",
+        "Production-ready Android MVP engineered with clean architecture, secure auth, and Play Store readiness.",
       deliverables: [
-        "iOS & Android React Native / Expo codebase",
-        "Mobile-first Figma UI kit & micro-interactions",
-        "Secure OTP / OAuth login & user profiles",
-        "Cloud backend + real-time data sync",
-        "Push notifications (FCM / APNs) setup",
-        "TestFlight & Play Internal Track builds",
-        "14-day complimentary bug warranty",
+        "Native / Flutter Android application",
+        "Custom mobile UI/UX design & prototyping",
+        "Secure authentication & user profiles",
+        "REST API & cloud database integration",
+        "Push notifications & analytics setup",
+        "Play Store release build & listing support",
+        "30-day post-launch bug warranty",
       ],
-      ctaText: "LAUNCH MOBILE MVP",
+      ctaText: "START ANDROID MVP",
     },
     {
-      id: "mob-pro",
-      name: "CROSS-PLATFORM PRO",
-      tagline: "Production iOS + Android app with payments & offline sync",
-      badge: "MOST DEMANDED",
+      id: "mob-cross",
+      code: "PACKAGE 02",
+      name: "CROSS-PLATFORM APP",
+      target: "Growing startups & brands targeting iOS and Android together",
+      badge: "MOST POPULAR",
       isPopular: true,
-      priceSprintINR: "₹89,999",
-      priceSprintUSD: "$1,149",
-      priceMonthlyINR: "₹1,49,999",
-      priceMonthlyUSD: "$1,899",
-      timelineSprint: "4 – 5 Weeks Delivery",
-      timelineMonthly: "Dedicated Mobile Pod",
+      price: "₹38,999",
+      period: "starting price",
+      timeline: "6–10 weeks",
       description:
-        "End-to-end production mobile product with in-app purchases, real-time sockets, deep linking, and full App Store & Play Store submission.",
+        "Unified iOS and Android mobile application with shared codebase, payments, and custom admin portal.",
       deliverables: [
-        "Dual-platform iOS & Android production apps",
-        "In-app purchases, UPI / Razorpay / Stripe SDK",
-        "Offline-first caching & real-time WebSockets",
-        "Biometric auth, deep links & analytics events",
-        "Web admin dashboard for user & content ops",
-        "App Store & Google Play Store review handling",
-        "Strict Bilateral NDA & 100% IP transfer",
-        "30-day post-launch warranty & crash monitoring",
+        "iOS & Android app (Flutter / React Native)",
+        "Custom backend APIs & database architecture",
+        "Payment gateway & subscription integration",
+        "Real-time notifications & deep linking",
+        "Web admin dashboard for operations",
+        "App Store & Play Store submission support",
+        "30-day post-launch bug warranty",
       ],
-      ctaText: "BUILD PRO MOBILE APP",
+      ctaText: "BUILD MOBILE APP",
     },
     {
-      id: "mob-native",
-      name: "NATIVE ECOSYSTEM",
-      tagline: "High-throughput native Swift / Kotlin + companion web",
-      badge: "FULL SUITE",
+      id: "mob-ios",
+      code: "PACKAGE 03",
+      name: "iOS MVP & SCALE",
+      target: "Companies targeting Apple ecosystem & enterprise mobility",
       isPopular: false,
-      priceSprintINR: "₹1,69,999",
-      priceSprintUSD: "$2,199",
-      priceMonthlyINR: "₹2,79,999",
-      priceMonthlyUSD: "$3,499",
-      timelineSprint: "6 – 8 Weeks Delivery",
-      timelineMonthly: "Dedicated Native Squad",
+      price: "₹27,999",
+      period: "starting price",
+      timeline: "4–8 weeks",
       description:
-        "Maximum hardware performance for fintech, media, BLE/IoT, or AI-on-device apps with native Swift/Kotlin modules and full observability.",
+        "Polished iOS application engineered for fluid gestures, security compliance, and App Store guidelines.",
       deliverables: [
-        "Native Swift (iOS) & Kotlin (Android) builds",
-        "Custom camera, BLE, maps or on-device AI",
-        "End-to-end encrypted API & token vaulting",
-        "Automated Fastlane CI/CD release pipelines",
-        "Crashlytics, Sentry & performance profiling",
-        "Multi-region cloud backend & admin portal",
-        "Full security hardening & IP ownership",
-        "45-day post-launch SLA & OS update support",
+        "Dedicated iOS application architecture",
+        "Apple HIG-aligned UI/UX & micro-interactions",
+        "Secure keychain auth & API integration",
+        "Offline caching & APNs push notifications",
+        "Crash reporting & performance telemetry",
+        "TestFlight & App Store Connect deployment",
+        "30-day post-launch bug warranty",
       ],
-      ctaText: "ARCHITECT NATIVE APP",
+      ctaText: "LAUNCH iOS APP",
     },
   ],
-  PROMOTION: [
+  "AI & AUTOMATION": [
     {
-      id: "pro-ignition",
-      name: "LAUNCH IGNITION",
-      tagline: "High-impact launch kit, technical SEO & social presence",
-      badge: "STARTER CAMPAIGN",
+      id: "ai-chatbot",
+      code: "PACKAGE 01",
+      name: "AI CHATBOT",
+      target: "Businesses automating customer support & lead capture",
       isPopular: false,
-      priceSprintINR: "₹19,999",
-      priceSprintUSD: "$279",
-      priceMonthlyINR: "₹34,999",
-      priceMonthlyUSD: "$449",
-      timelineSprint: "14 Days Execution",
-      timelineMonthly: "Monthly Growth Retainer",
+      price: "₹8,999",
+      period: "starting price",
+      timeline: "7–10 working days",
       description:
-        "Everything required to take a new product or brand live with search-ready foundations, sharp creative assets, and initial traction.",
+        "Custom AI assistant trained on your business knowledge base and embedded directly into your website.",
       deliverables: [
-        "Technical SEO, schema markup & speed audit",
-        "High-converting landing copy & messaging",
-        "12 custom launch graphics & motion reels",
-        "Google Search Console & GA4 conversion setup",
-        "Product Hunt / social launch playbook",
-        "Competitor keyword & positioning brief",
-        "14-day post-launch performance check",
+        "Custom-trained AI support & lead chatbot",
+        "Website & WhatsApp / CRM lead handoff",
+        "Knowledge-base document ingestion",
+        "Guardrails & fallback escalation rules",
+        "Conversation logging & analytics view",
+        "Domain deployment & integration",
+        "14-day post-launch tuning & warranty",
       ],
-      ctaText: "IGNITE LAUNCH",
+      ctaText: "INTEGRATE AI CHATBOT",
     },
     {
-      id: "pro-growth",
-      name: "FULL-FUNNEL GROWTH",
-      tagline: "Performance ads, SEO authority & conversion engine",
-      badge: "MOST DEMANDED",
+      id: "ai-workflow",
+      code: "PACKAGE 02",
+      name: "WORKFLOW AUTOMATION",
+      target: "Teams eliminating manual operations & repetitive tasks",
+      badge: "MOST POPULAR",
       isPopular: true,
-      priceSprintINR: "₹49,999",
-      priceSprintUSD: "$649",
-      priceMonthlyINR: "₹79,999",
-      priceMonthlyUSD: "$999",
-      timelineSprint: "30 Days Sprint",
-      timelineMonthly: "Dedicated Growth Pod",
+      price: "₹13,199",
+      period: "starting price",
+      timeline: "2–3 weeks",
       description:
-        "Compounding acquisition system combining Meta & Google ad creatives, A/B-tested landing funnels, and weekly ROI optimization.",
+        "End-to-end automated pipelines connecting your CRM, documents, email, and internal dashboards.",
       deliverables: [
-        "Meta, Google & LinkedIn ad campaign setup",
-        "20+ high-CTR static & short-form video creatives",
-        "CRO landing page & lead-capture optimization",
-        "Programmatic SEO content & backlink sprint",
-        "Server-side pixel & attribution tracking",
-        "Automated email / WhatsApp nurture sequences",
-        "Weekly live ROI & CAC reporting dashboard",
-        "Dedicated growth strategist & creative lead",
+        "Document processing & data extraction",
+        "Third-party API & webhook integrations",
+        "Automated CRM, email & alert workflows",
+        "LLM classification & structured outputs",
+        "Error handling & retry monitoring",
+        "Technical workflow documentation",
+        "30-day post-launch bug warranty",
       ],
-      ctaText: "SCALE MY GROWTH",
+      ctaText: "AUTOMATE WORKFLOWS",
     },
     {
-      id: "pro-dominance",
-      name: "OMNICHANNEL SCALE",
-      tagline: "Full-scale brand authority, PR & multi-channel demand",
-      badge: "BRAND SCALE",
+      id: "ai-agents",
+      code: "PACKAGE 03",
+      name: "CUSTOM AI AGENTS",
+      target: "Organizations deploying multi-step autonomous AI systems",
       isPopular: false,
-      priceSprintINR: "₹99,999",
-      priceSprintUSD: "$1,299",
-      priceMonthlyINR: "₹1,59,999",
-      priceMonthlyUSD: "$1,999",
-      timelineSprint: "45 Days Sprint",
-      timelineMonthly: "Full-Stack Growth Partner",
+      price: "₹24,999",
+      period: "starting price",
+      timeline: "3–6 weeks",
       description:
-        "Category-defining market presence with multi-channel paid media, creator partnerships, AI search (GEO) optimization, and PR distribution.",
+        "Custom multi-model AI agents with RAG retrieval, tool execution, and business intelligence dashboards.",
       deliverables: [
-        "Omnichannel paid media (Meta, Google, YT, X)",
-        "AI Search / GEO visibility & authority building",
-        "30+ studio-grade motion reels & ad variants",
-        "Influencer & creator seeding coordination",
-        "Full funnel A/B testing & heatmap CRO",
-        "PR & founder thought-leadership distribution",
-        "Custom executive attribution & LTV telemetry",
-        "Priority creative turnaround & strategy calls",
+        "Custom autonomous AI agent architecture",
+        "RAG & vector knowledge-base retrieval",
+        "Multi-model LLM routing & prompt evals",
+        "Tool-calling & internal API execution",
+        "Business intelligence & trace dashboard",
+        "Security & token cost guardrails",
+        "30-day post-launch warranty",
       ],
-      ctaText: "DOMINATE MARKET",
+      ctaText: "BUILD CUSTOM AI AGENT",
+    },
+  ],
+  "CREATIVE & BRANDING": [
+    {
+      id: "cr-brand",
+      code: "PACKAGE 01",
+      name: "BRAND IDENTITY",
+      target: "New businesses & founders building a cohesive visual presence",
+      isPopular: false,
+      price: "₹1,599",
+      period: "starting price",
+      timeline: "7–10 working days",
+      description:
+        "Distinctive logo system, typography pairing, color palette, and practical brand guidelines.",
+      deliverables: [
+        "Primary & secondary logo concepts",
+        "Brand color system & typography rules",
+        "Brand guidelines PDF & asset kit",
+        "Social media profile & banner templates",
+        "Print-ready vector files (SVG, PDF, PNG)",
+        "Two structured revision rounds",
+      ],
+      ctaText: "DESIGN BRAND IDENTITY",
+    },
+    {
+      id: "cr-uiux",
+      code: "PACKAGE 02",
+      name: "UI/UX DESIGN",
+      target: "Product teams & startups designing web or mobile interfaces",
+      badge: "MOST POPULAR",
+      isPopular: true,
+      price: "₹2,899",
+      period: "starting price",
+      timeline: "2–3 weeks",
+      description:
+        "Conversion-focused product design, interactive prototypes, and developer-ready component systems.",
+      deliverables: [
+        "User flows & information architecture",
+        "High-fidelity responsive UI screens",
+        "Interactive Figma click-through prototype",
+        "Reusable component & token library",
+        "Marketing banners & product graphics",
+        "Developer handoff specifications",
+      ],
+      ctaText: "START UI/UX DESIGN",
+    },
+    {
+      id: "cr-video",
+      code: "PACKAGE 03",
+      name: "VIDEO & MOTION",
+      target: "Brands needing ongoing reels, edits & commercial motion graphics",
+      isPopular: false,
+      price: "₹399",
+      period: "/ per video starting",
+      timeline: "Monthly retainer",
+      description:
+        "Consistent short-form video editing, motion graphics, and promotional creatives built for engagement.",
+      deliverables: [
+        "Short-form reels & promotional edits",
+        "Motion graphics & kinetic typography",
+        "Social media creatives & ad visuals",
+        "Color grading & audio balancing",
+        "Platform-ready aspect ratios (9:16, 16:9)",
+        "Structured monthly delivery cadence",
+      ],
+      ctaText: "START VIDEO PACKAGE",
+    },
+  ],
+  "DIGITAL MARKETING": [
+    {
+      id: "dm-seo",
+      code: "PACKAGE 01",
+      name: "SEO MANAGEMENT",
+      target: "Businesses growing organic search visibility & local Kolkata leads",
+      isPopular: false,
+      price: "₹899",
+      period: "/ month",
+      timeline: "Monthly retainer",
+      description:
+        "Technical, on-page, and local SEO execution to rank high-intent search queries sustainably.",
+      deliverables: [
+        "Technical SEO & site speed audit",
+        "Keyword research & page optimization",
+        "Local SEO & Google Business optimization",
+        "Schema markup & Search Console tracking",
+        "Monthly ranking & traffic report",
+        "Ongoing search strategy adjustments",
+      ],
+      ctaText: "START SEO GROWTH",
+    },
+    {
+      id: "dm-ads",
+      code: "PACKAGE 02",
+      name: "ADS MANAGEMENT",
+      target: "Businesses scaling qualified leads through Google & Meta Ads",
+      badge: "MOST POPULAR",
+      isPopular: true,
+      price: "₹3,799",
+      period: "/ month",
+      timeline: "Monthly retainer",
+      description:
+        "Targeted paid acquisition across Google and Meta with conversion tracking and ROI optimization.",
+      deliverables: [
+        "Google Ads & Meta Ads campaign setup",
+        "Audience targeting & funnel structuring",
+        "Conversion & pixel tracking setup",
+        "Ad copywriting & creative direction",
+        "Conversion rate optimization (CRO) notes",
+        "Monthly performance & ROAS reporting",
+      ],
+      ctaText: "LAUNCH AD CAMPAIGNS",
+    },
+    {
+      id: "dm-social",
+      code: "PACKAGE 03",
+      name: "SOCIAL MEDIA",
+      target: "Brands building consistent presence on Instagram & Facebook",
+      isPopular: false,
+      price: "₹2,199",
+      period: "/ month",
+      timeline: "Monthly retainer",
+      description:
+        "Structured social content calendar, creative design, and audience growth management.",
+      deliverables: [
+        "Instagram & Facebook content management",
+        "Monthly content calendar & copywriting",
+        "Custom social posts & carousel designs",
+        "Hashtag & reach optimization",
+        "Engagement & insights tracking",
+        "Monthly digital strategy review",
+      ],
+      ctaText: "GROW SOCIAL PRESENCE",
     },
   ],
 };
 
-const TRUST_FACTORS = [
+const FAQS = [
   {
-    title: "Milestone-Gated Escrow",
-    desc: "Payments released in 3 verifiable phases (30% Kickoff / 40% Staging Approval / 30% Final Delivery). Zero financial risk.",
+    q: "Can I request custom functionality?",
+    a: "Yes. All listed prices are starting prices. Custom modules, third-party integrations, or specialized workflows are scoped during discovery and quoted transparently in your proposal.",
   },
   {
-    title: "100% Legal IP Transfer",
-    desc: "You own every single commit, Docker container, schema, and Figma file under strict bilateral NDA from day one.",
+    q: "Do you develop mobile applications?",
+    a: "Yes. We build Android MVPs (starting at ₹25,089), iOS MVPs (starting at ₹27,999), and cross-platform iOS & Android applications (starting at ₹38,999).",
   },
   {
-    title: "Senior-Only Engineers",
-    desc: "Direct communication with principal developers and software architects. Zero junior developer handoffs or buffer managers.",
+    q: "Do you offer AI automation?",
+    a: "Yes. Through EPIC INTELLIGENCE, we deliver AI chatbot integrations (₹8,999+), business workflow automation (₹13,199+), and custom AI agents with RAG systems (₹24,999+).",
   },
   {
-    title: "Guaranteed Delivery SLA",
-    desc: "Contractually committed sprint timelines. We deliver on schedule with zero hourly creeping bills.",
+    q: "Is hosting included?",
+    a: "Domain registration, cloud hosting, infrastructure, and third-party subscriptions are quoted separately unless explicitly included in your agreed proposal.",
   },
   {
-    title: "30-Day Free Warranty",
-    desc: "Complimentary post-launch defect remediation, performance tuning, and edge-case patching included at no extra cost.",
+    q: "Who owns the source code?",
+    a: "You receive agreed intellectual property and full source-code ownership upon completion of full project payment.",
+  },
+  {
+    q: "Do you provide maintenance?",
+    a: "Yes. Every project includes a post-launch bug warranty (14 to 45 days depending on tier), and ongoing website maintenance plans start at ₹2,999/month.",
+  },
+  {
+    q: "How do project payments work?",
+    a: "Payments follow structured project milestones defined in your written proposal—ensuring clarity and accountability at every stage.",
+  },
+  {
+    q: "Can I upgrade my existing website?",
+    a: "Yes. We handle website redesigns, performance optimization, SEO upgrades, and adding new full-stack or AI capabilities to existing platforms.",
   },
 ];
 
@@ -309,6 +433,7 @@ export default function PricingSection() {
 
   const [selectedService, setSelectedService] = useState<ServiceOption>("WEB DEVELOPMENT");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -339,6 +464,9 @@ export default function PricingSection() {
     }
   };
 
+  const activeServiceLabel =
+    SERVICE_OPTIONS.find((s) => s.id === selectedService)?.label ?? "Web Development";
+
   return (
     <section
       ref={sectionRef}
@@ -348,13 +476,13 @@ export default function PricingSection() {
     >
       <div className="prc-minimal-container">
         {/* =========================================================================
-            1. SECTION MASTHEAD & MINIMALIST HUD
+            1. SECTION MASTHEAD & SERVICE SELECTOR
             ========================================================================= */}
         <header className="prc-minimal-masthead" data-reveal>
           <div className="prc-minimal-badge-row">
-            <span className="prc-minimal-badge">TRANSPARENT PRICING</span>
+            <span className="prc-minimal-badge">SERVICES &amp; TRANSPARENT PRICING</span>
             <span className="prc-minimal-coords">
-              HONEST RATES · ZERO HIDDEN AGENCY DRAG · PRODUCTION-GRADE
+              KOLKATA · INDIA &amp; GLOBAL · STARTING RATES IN INR
             </span>
           </div>
 
@@ -365,8 +493,8 @@ export default function PricingSection() {
                 <span className="prc-minimal-title-serif">LEGITIMATE VALUE.</span>
               </h2>
               <p className="prc-minimal-lead">
-                Senior engineering rigor without the bloated agency overhead. We deliver fixed-milestone codebases,
-                verifiable sprint roadmaps, and 100% intellectual property ownership.
+                Custom software engineering, digital experiences, AI automation, branding, and
+                growth—structured with transparent starting rates and clear milestones.
               </p>
             </div>
 
@@ -383,7 +511,7 @@ export default function PricingSection() {
                 >
                   <span className="prc-service-trigger-meta">
                     <span className="prc-service-trigger-kicker">SERVICE</span>
-                    <span className="prc-service-trigger-label">{selectedService}</span>
+                    <span className="prc-service-trigger-label">{activeServiceLabel}</span>
                   </span>
                   <span className="prc-service-chevron-wrap" aria-hidden="true">
                     <svg
@@ -405,11 +533,7 @@ export default function PricingSection() {
                 {dropdownOpen && (
                   <div className="prc-service-menu-surface">
                     <div className="prc-service-menu-header">SELECT SERVICE SCOPE</div>
-                    <ul
-                      className="prc-service-menu"
-                      role="listbox"
-                      aria-label="Services"
-                    >
+                    <ul className="prc-service-menu" role="listbox" aria-label="Services">
                       {SERVICE_OPTIONS.map((service) => {
                         const isSelected = service.id === selectedService;
                         return (
@@ -455,81 +579,139 @@ export default function PricingSection() {
         </header>
 
         {/* =========================================================================
-            2. EDITORIAL PRICING CARDS (3-COLUMN SLEEK ARCHITECTURE)
+            2. THREE PROMINENT PRICING CARDS
             ========================================================================= */}
         <div className="prc-minimal-grid" data-reveal>
-          {PRICING_BY_SERVICE[selectedService].map((tier) => {
-            const price = tier.priceSprintINR;
-            const timeline = tier.timelineSprint;
+          {PRICING_BY_SERVICE[selectedService].map((tier) => (
+            <article
+              key={tier.id}
+              className={`prc-minimal-card ${tier.isPopular ? "is-popular" : ""}`}
+            >
+              {/* Centered Badge (Middle Card Only, no star icon) */}
+              {tier.isPopular && tier.badge && (
+                <div className="prc-card-pill-wrap">
+                  <span className="prc-card-pill">
+                    <span>{tier.badge}</span>
+                  </span>
+                </div>
+              )}
 
-            return (
-              <article
-                key={tier.id}
-                className={`prc-minimal-card ${tier.isPopular ? "is-popular" : ""}`}
-              >
-                {/* Popular Pill (Center Card Only) */}
-                {tier.isPopular && tier.badge && (
-                  <div className="prc-card-pill-wrap">
-                    <span className="prc-card-pill">
-                      <span className="prc-pill-spark" aria-hidden="true">★</span>
-                      <span>{tier.badge}</span>
-                    </span>
-                  </div>
-                )}
+              {/* Tier Title & Target Audience */}
+              <div className="prc-card-masthead">
+                <span className="prc-card-code">{tier.code}</span>
+                <h3 className="prc-card-title">{tier.name}</h3>
+                <p className="prc-card-tagline">{tier.target}</p>
+              </div>
 
-                {/* Tier Title & Tagline */}
-                <div className="prc-card-masthead">
-                  <h3 className="prc-card-title">{tier.name}</h3>
-                  <p className="prc-card-tagline">{tier.tagline}</p>
+              {/* Price & Plain Delivery Timeline */}
+              <div className="prc-card-price-block">
+                <div className="prc-card-price-row">
+                  <span className="prc-card-price">{tier.price}</span>
+                  <span className="prc-card-period">{tier.period}</span>
                 </div>
 
-                {/* Price Display */}
-                <div className="prc-card-price-block">
-                  <div className="prc-card-price-row">
-                    <span className="prc-card-price">{price}</span>
-                    <span className="prc-card-period">
-                      / flat milestone
-                    </span>
-                  </div>
+                <span className="prc-card-timeline-plain">Delivery: {tier.timeline}</span>
+              </div>
 
-                  <div className="prc-card-timeline">
-                    <span className="prc-timeline-dot" aria-hidden="true" />
-                    <span>{timeline}</span>
-                  </div>
-                </div>
+              <p className="prc-card-desc">{tier.description}</p>
 
-                <p className="prc-card-desc">{tier.description}</p>
+              {/* Deliverables Checklist */}
+              <div className="prc-card-checklist">
+                <span className="prc-checklist-heading">DELIVERABLES &amp; SCOPE</span>
+                <ul>
+                  {tier.deliverables.map((item, idx) => (
+                    <li key={idx}>
+                      <span className="prc-check-bullet" aria-hidden="true">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-                {/* Deliverables Checklist */}
-                <div className="prc-card-checklist">
-                  <span className="prc-checklist-heading">DELIVERABLES &amp; SCOPE</span>
-                  <ul>
-                    {tier.deliverables.map((item, idx) => (
-                      <li key={idx}>
-                        <span className="prc-check-bullet" aria-hidden="true">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {/* Action CTA */}
+              <div className="prc-card-cta-row">
+                <button
+                  type="button"
+                  onClick={scrollToForm}
+                  className={`prc-minimal-btn ${tier.isPopular ? "btn-blue" : "btn-outline"}`}
+                >
+                  <span>{tier.ctaText}</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    className="prc-btn-arrow"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
 
-                {/* Action CTA */}
-                <div className="prc-card-cta-row">
+        <p className="prc-starting-footnote" data-reveal>
+          All package prices are starting prices in INR. Complex functionality and custom integrations are quoted separately.
+        </p>
+
+        {/* =========================================================================
+            3. FREQUENTLY ASKED QUESTIONS
+            ========================================================================= */}
+        <div className="prc-subblock" data-reveal>
+          <div className="prc-subblock-head">
+            <span className="prc-subblock-kicker">FAQ</span>
+            <h3 className="prc-subblock-title">Frequently Asked Questions</h3>
+          </div>
+
+          <div className="prc-faq-grid">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className={`prc-faq-item ${isOpen ? "is-open" : ""}`}>
                   <button
                     type="button"
-                    onClick={scrollToForm}
-                    className={`prc-minimal-btn ${tier.isPopular ? "btn-blue" : "btn-outline"}`}
+                    className="prc-faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
                   >
-                    <span>{tier.ctaText}</span>
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" className="prc-btn-arrow" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
+                    <span>{item.q}</span>
+                    <span className="prc-faq-icon" aria-hidden="true">
+                      {isOpen ? "−" : "+"}
+                    </span>
                   </button>
+                  {isOpen && <p className="prc-faq-answer">{item.a}</p>}
                 </div>
-              </article>
-            );
-          })}
+              );
+            })}
+          </div>
+        </div>
+
+        {/* =========================================================================
+            7. FINAL CTA
+            ========================================================================= */}
+        <div className="prc-final-cta" data-reveal>
+          <div className="prc-final-cta-copy">
+            <h3 className="prc-final-cta-title">
+              LET&rsquo;S BUILD SOMETHING THAT MOVES YOUR BUSINESS FORWARD.
+            </h3>
+            <p className="prc-final-cta-desc">
+              From your first digital presence to complex software platforms, EPIC STUDIO brings
+              technology, design and strategy together to create meaningful business outcomes.
+            </p>
+          </div>
+          <div className="prc-final-cta-actions">
+            <button type="button" onClick={scrollToForm} className="prc-final-btn-primary">
+              START A PROJECT
+            </button>
+            <Link href="/contact" className="prc-final-btn-secondary">
+              BOOK A CONSULTATION
+            </Link>
+          </div>
         </div>
       </div>
     </section>

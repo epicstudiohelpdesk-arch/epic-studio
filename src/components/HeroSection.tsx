@@ -72,35 +72,56 @@ export default function HeroSection() {
     }
   }, []);
 
+  const isCookieGateActive = useCallback(() => {
+    if (typeof window === "undefined") return false;
+    if (document.documentElement.getAttribute("data-cookie-active") === "true") {
+      return true;
+    }
+    try {
+      return !localStorage.getItem("epic_cookie_consent_v1");
+    } catch {
+      return false;
+    }
+  }, []);
+
   const warmPromoVideo = useCallback(() => {
+    if (isCookieGateActive()) return;
     preloadPromoPoster();
     setPromoVideoSrc((prev) => prev || resolvePromoVideoSrc());
     setIsPromoWarmed(true);
     promoModalRef.current?.warm();
-  }, [preloadPromoPoster, resolvePromoVideoSrc]);
+  }, [isCookieGateActive, preloadPromoPoster, resolvePromoVideoSrc]);
 
-  // Resolve optimal stream once on mount and warm metadata/poster in idle time
-  // so the first click renders frame 0 and begins playback immediately.
+  // Resolve optimal stream after cookie banner is resolved and warm metadata/poster in idle time
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setPromoVideoSrc((prev) => prev || resolvePromoVideoSrc());
 
-    const triggerWarm = () => {
+    const startWarmSequence = () => {
+      if (isCookieGateActive()) return;
+      setPromoVideoSrc((prev) => prev || resolvePromoVideoSrc());
       preloadPromoPoster();
       setIsPromoWarmed(true);
     };
 
+    if (isCookieGateActive()) {
+      window.addEventListener("epic:cookie-closed", startWarmSequence, { once: true });
+      return () => {
+        window.removeEventListener("epic:cookie-closed", startWarmSequence);
+      };
+    }
+
+    setPromoVideoSrc((prev) => prev || resolvePromoVideoSrc());
     const idleWindow = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     if (idleWindow.requestIdleCallback) {
-      const id = idleWindow.requestIdleCallback(triggerWarm, { timeout: 800 });
+      const id = idleWindow.requestIdleCallback(startWarmSequence, { timeout: 800 });
       return () => idleWindow.cancelIdleCallback?.(id);
     }
-    const id = window.setTimeout(triggerWarm, 500);
+    const id = window.setTimeout(startWarmSequence, 500);
     return () => window.clearTimeout(id);
-  }, [preloadPromoPoster, resolvePromoVideoSrc]);
+  }, [isCookieGateActive, preloadPromoPoster, resolvePromoVideoSrc]);
 
   useEffect(() => {
     const checkDesktop = () => {
@@ -195,12 +216,8 @@ export default function HeroSection() {
       const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
       if (isInitial) {
-        // Micro-delay on first page mount to trigger full rising entrance animation from bottom
-        activeTimers.push(
-          setTimeout(() => {
-            go("phone-active");
-          }, 160)
-        );
+        // Trigger entrance cleanly on next animation frame without artificial delay
+        go("phone-active");
       } else {
         // Direct transition when looping back
         go("phone-active");
@@ -313,11 +330,15 @@ export default function HeroSection() {
 
     const isSplashActive = () => {
       if (typeof window === "undefined") return false;
+      try {
+        if (sessionStorage.getItem("epic_splash_seen") === "1") return false;
+      } catch {
+        // Ignore storage errors
+      }
       return (
         document.documentElement.getAttribute("data-splash-active") === "true" ||
         document.body.classList.contains("splash-active") ||
-        (window as unknown as { __SPLASH_ACTIVE__?: boolean }).__SPLASH_ACTIVE__ === true ||
-        document.querySelector(".splash-overlay:not(.is-exiting)") !== null
+        (window as unknown as { __SPLASH_ACTIVE__?: boolean }).__SPLASH_ACTIVE__ === true
       );
     };
 
@@ -1289,6 +1310,7 @@ export default function HeroSection() {
           onPointerDown={warmPromoVideo}
           onTouchStart={warmPromoVideo}
           onClick={() => {
+            if (isCookieGateActive()) return;
             warmPromoVideo();
             promoModalRef.current?.playFromGesture();
             setIsPromoOpen(true);

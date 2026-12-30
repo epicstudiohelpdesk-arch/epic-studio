@@ -165,14 +165,14 @@
   line-height: 1;
 }
 
-/* DIWALI SPECIAL below the large 50% textual */
+/* WINTER SALE below the large 50% textual */
 .journal-diwali-special-text {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
   font-size: clamp(12.5px, 1.45vw, 16px);
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #b45309; /* Warm festive amber-gold */
+  color: #082fe6;
   margin-top: 10px;
   line-height: 1.2;
 }

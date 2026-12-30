@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
 import PhoneInputWithCountry from "./contact/PhoneInputWithCountry";
+import { identifyVisitor, trackFormSubmit } from "@/lib/consent-tracker";
 import "./contact/contact.css";
 import "./join/join.css";
 
@@ -380,6 +381,12 @@ export default function JoinUsPage() {
         email: payload.email,
         role: payload.role,
         whatsappUrls: data.whatsappUrls,
+      });
+
+      void trackFormSubmit("join", { role: payload.role });
+      void identifyVisitor(payload.email, {
+        name: payload.name,
+        email: payload.email,
       });
 
       showToast("✓ Application successfully registered!");

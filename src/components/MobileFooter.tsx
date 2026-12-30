@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { identifyVisitor, reopenCookieSettings, trackFormSubmit } from "@/lib/consent-tracker";
 import PaymentMethodsStrip from "./PaymentMethodsStrip";
 
 const footerNav: { heading: string; items: { label: string; href: string }[] }[] = [
@@ -94,7 +95,12 @@ export default function MobileFooter() {
               className="mf-news-form"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (email.trim()) setSubscribed(true);
+                const normalized = email.trim();
+                if (normalized) {
+                  setSubscribed(true);
+                  void trackFormSubmit("newsletter", { source: "mobile_footer" });
+                  void identifyVisitor(normalized, { email: normalized });
+                }
               }}
             >
               <div className="mf-news-field-wrap">
@@ -256,7 +262,7 @@ export default function MobileFooter() {
             href="#cookie-settings"
             onClick={(e) => {
               e.preventDefault();
-              window.dispatchEvent(new CustomEvent("epic:open-cookie-settings"));
+              reopenCookieSettings();
             }}
           >
             Cookie Settings

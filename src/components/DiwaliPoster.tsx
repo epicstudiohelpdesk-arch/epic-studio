@@ -50,6 +50,8 @@ export default function DiwaliPoster({ onClaim }: DiwaliPosterProps) {
           <span className="journal-offer-off-tag">OFF</span>
         </div>
 
+        <div className="journal-diwali-special-text">WINTER SALE</div>
+
         <div className="journal-offer-divider" />
 
         <p className="journal-offer-desc">

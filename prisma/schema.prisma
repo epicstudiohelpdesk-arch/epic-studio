@@ -103,3 +103,79 @@ model LeadSourceLog {
   @@index([createdAt])
   @@index([source])
 }
+
+model Visitor {
+  id               String         @id @default(cuid())
+  vid              String         @unique
+  userId           String?
+  name             String?
+  email            String?
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  initialReferrer  String?
+  country          String?
+  city             String?
+  deviceType       String?
+  browser          String?
+  consentStatus    String         @default("pending")
+  analyticsConsent Boolean        @default(false)
+  marketingConsent Boolean        @default(false)
+  policyVersion    String?
+  totalVisits      Int            @default(1)
+  firstSeenAt      DateTime       @default(now())
+  lastSeenAt       DateTime       @default(now())
+  optedOutAt       DateTime?
+  events           VisitorEvent[]
+  consentLogs      ConsentLog[]
+
+  @@index([userId])
+  @@index([email])
+  @@index([utmSource])
+  @@index([lastSeenAt])
+  @@index([consentStatus])
+}
+
+model VisitorEvent {
+  id          String   @id @default(cuid())
+  visitorId   String
+  visitor     Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  vid         String
+  sessionId   String
+  eventName   String
+  url         String
+  path        String   @default("/")
+  referrer    String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  deviceType  String?
+  browser     String?
+  country     String?
+  city        String?
+  metadata    String?
+  createdAt   DateTime @default(now())
+
+  @@index([visitorId, createdAt])
+  @@index([vid, createdAt])
+  @@index([eventName])
+  @@index([createdAt])
+}
+
+model ConsentLog {
+  id            String   @id @default(cuid())
+  visitorId     String
+  visitor       Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  vid           String
+  necessary     Boolean  @default(true)
+  analytics     Boolean  @default(false)
+  preferences   Boolean  @default(false)
+  marketing     Boolean  @default(false)
+  policyVersion String
+  action        String
+  userAgent     String?
+  createdAt     DateTime @default(now())
+
+  @@index([visitorId, createdAt])
+  @@index([vid, createdAt])
+}

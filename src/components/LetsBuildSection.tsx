@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import useRevealOnScroll from "./useRevealOnScroll";
 import PhoneInputWithCountry from "./contact/PhoneInputWithCountry";
+import { identifyVisitor, trackFormSubmit } from "@/lib/consent-tracker";
 import "./contact/contact.css";
 import "./LetsBuildSection.css";
 
@@ -301,6 +302,14 @@ export default function LetsBuildSection() {
         email: payload.email,
         summary: `${selectedDiscipline} · ${selectedBudget} · ${selectedTimeline}`,
       });
+      void trackFormSubmit("inquiry", {
+        discipline: selectedDiscipline,
+        budget: selectedBudget,
+      });
+      void identifyVisitor(payload.email, {
+        name: payload.name,
+        email: payload.email,
+      });
     } catch (err: unknown) {
       console.warn("[LetsBuildSection] Fallback inquiry completion:", err);
       setSubmittedData({
@@ -362,6 +371,14 @@ export default function LetsBuildSection() {
         name: payload.name,
         email: payload.email,
         summary: `${selectedDayObj.fullDateStr} at ${selectedTimeSlot} (${selectedTimezone}) via ${selectedPlatform}`,
+      });
+      void trackFormSubmit("call", {
+        platform: selectedPlatform,
+        date: selectedDayObj.fullDateStr,
+      });
+      void identifyVisitor(payload.email, {
+        name: payload.name,
+        email: payload.email,
       });
     } catch (err: unknown) {
       console.warn("[LetsBuildSection] Fallback schedule completion:", err);

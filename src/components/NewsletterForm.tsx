@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { identifyVisitor, trackFormSubmit } from "@/lib/consent-tracker";
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -11,7 +12,12 @@ export default function NewsletterForm() {
       className="fd-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (email.trim()) setSubscribed(true);
+        const normalized = email.trim();
+        if (normalized) {
+          setSubscribed(true);
+          void trackFormSubmit("newsletter", { source: "desktop_footer" });
+          void identifyVisitor(normalized, { email: normalized });
+        }
       }}
     >
       {subscribed ? (

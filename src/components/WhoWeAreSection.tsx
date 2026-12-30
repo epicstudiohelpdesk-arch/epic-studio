@@ -141,7 +141,7 @@ export default function WhoWeAreSection() {
               <div className="who-classic-scale-top">
                 <span className="who-classic-scale-tag">PRODUCTION SCALE</span>
                 <div className="who-classic-scale-live-pill">
-                  <span className="classic-live-dot" /> ACTIVE PLATFORMS
+                  ACTIVE PLATFORMS
                 </div>
               </div>
 

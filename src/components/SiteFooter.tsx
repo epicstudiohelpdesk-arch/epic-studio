@@ -2,6 +2,7 @@
 
 import React, { type CSSProperties } from "react";
 import Link from "next/link";
+import { reopenCookieSettings } from "@/lib/consent-tracker";
 import NewsletterForm from "./NewsletterForm";
 import MobileFooter from "./MobileFooter";
 import PaymentMethodsStrip from "./PaymentMethodsStrip";
@@ -62,6 +63,41 @@ const footerSocials = [
 export default function SiteFooter() {
   return (
     <>
+      <div className="fd-skyline-bridge" aria-hidden="true">
+        <div className="fd-skyline-track">
+          {[0, 1].map((groupIdx) => (
+            <div key={groupIdx} className="fd-skyline-group">
+              {[0, 1, 2, 3].map((tileIdx) => (
+                <div key={tileIdx} className="fd-skyline-tile">
+                  <img
+                    src="/footer-skyline.svg"
+                    alt=""
+                    className="fd-skyline-img"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="fd-top-wave-wrap" aria-hidden="true">
+          <svg
+            className="fd-top-wave-svg"
+            viewBox="0 0 1440 60"
+            fill="none"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M 0 32 C 120 12, 240 12, 360 30 C 480 48, 600 48, 720 26 C 840 6, 960 6, 1080 28 C 1200 48, 1320 46, 1440 24 L 1440 60 L 0 60 Z"
+              fill="#0a0c11"
+            />
+          </svg>
+        </div>
+      </div>
+
       <div className="fd-footer-desktop">
         <footer className="fd-footer" data-anim-scope>
           <span className="fd-glow fd-glow-a" aria-hidden="true" />
@@ -345,7 +381,7 @@ export default function SiteFooter() {
                 href="#cookie-settings"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.dispatchEvent(new CustomEvent("epic:open-cookie-settings"));
+                  reopenCookieSettings();
                 }}
               >
                 Cookie Settings

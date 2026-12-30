@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
 import PhoneInputWithCountry from "./contact/PhoneInputWithCountry";
+import { identifyVisitor, trackFormSubmit } from "@/lib/consent-tracker";
 import "./contact/contact.css";
 
 interface ContactPageProps {
@@ -405,6 +406,14 @@ export default function ContactPage({ onClose, isModalView = false }: ContactPag
         email: payload.email,
         summary: `${selectedDiscipline} · ${selectedBudget} · ${selectedTimeline}`,
       });
+      void trackFormSubmit("inquiry", {
+        discipline: selectedDiscipline,
+        budget: selectedBudget,
+      });
+      void identifyVisitor(payload.email, {
+        name: payload.name,
+        email: payload.email,
+      });
     } catch (err) {
       console.error("[Contact Form] API submission fallback:", err);
       setSubmittedData({
@@ -459,6 +468,14 @@ export default function ContactPage({ onClose, isModalView = false }: ContactPag
         name: payload.name,
         email: payload.email,
         summary: `${selectedDayObj.fullDateStr} at ${selectedTimeSlot} (${selectedTimezone}) via ${selectedPlatform.toUpperCase()}`,
+      });
+      void trackFormSubmit("call", {
+        platform: selectedPlatform,
+        date: selectedDayObj.fullDateStr,
+      });
+      void identifyVisitor(payload.email, {
+        name: payload.name,
+        email: payload.email,
       });
     } catch (err) {
       console.error("[Schedule Form] API submission fallback:", err);
