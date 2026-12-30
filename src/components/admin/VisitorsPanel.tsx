@@ -80,8 +80,22 @@ interface VisitorsSummary {
   optedOut: number;
 }
 
+interface RegisteredAccountRecord {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  vid: string | null;
+  loginCount: number;
+  lastLoginAt: string;
+  createdAt: string;
+}
+
 export default function VisitorsPanel() {
+  const [subView, setSubView] = useState<"footprints" | "accounts">("footprints");
   const [visitors, setVisitors] = useState<VisitorRecord[]>([]);
+  const [accounts, setAccounts] = useState<RegisteredAccountRecord[]>([]);
+  const [totalAccounts, setTotalAccounts] = useState(0);
   const [summary, setSummary] = useState<VisitorsSummary>({
     total: 0,
     identified: 0,
@@ -124,14 +138,27 @@ export default function VisitorsPanel() {
       if (fromDate) params.set("from", fromDate);
       if (toDate) params.set("to", toDate);
 
-      const res = await fetch(`/api/admin/visitors?${params.toString()}`);
-      if (!res.ok) throw new Error("Failed to fetch visitors");
-      const data = await res.json();
+      const [visRes, usrRes] = await Promise.all([
+        fetch(`/api/admin/visitors?${params.toString()}`),
+        fetch(
+          `/api/admin/users?page=1&limit=50${
+            search.trim() ? `&search=${encodeURIComponent(search.trim())}` : ""
+          }`
+        ),
+      ]);
+      if (!visRes.ok) throw new Error("Failed to fetch visitors");
+      const data = await visRes.json();
 
       setVisitors(data.visitors || []);
       setSummary(data.summary || summary);
       setUtmSources(data.utmSources || []);
       setTotalPages(data.pagination?.totalPages || 1);
+
+      if (usrRes.ok) {
+        const usrData = await usrRes.json();
+        setAccounts(usrData.users || []);
+        setTotalAccounts(usrData.totalUsers || 0);
+      }
 
       if (selectedVisitor) {
         const refreshed = (data.visitors || []).find(
@@ -181,6 +208,20 @@ export default function VisitorsPanel() {
     }
   };
 
+  const handleDeleteAccount = async (id: string) => {
+    if (!window.confirm("Delete this user account from the database?")) return;
+    try {
+      const res = await fetch(`/api/admin/users/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("Delete failed");
+      showToast("User account deleted.");
+      await fetchVisitors();
+    } catch {
+      showToast("Could not delete user account.");
+    }
+  };
+
   const renderConsentBadge = (visitor: VisitorRecord) => {
     if (visitor.optedOutAt || visitor.consentStatus === "opted_out") {
       return (
@@ -223,21 +264,123 @@ export default function VisitorsPanel() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            First-Party Visitor Footprints &amp; Consent
+            First-Party Visitor Footprints &amp; User Accounts
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Pseudonymous `vid` timelines, voluntary identity merges, UTM attribution, and GDPR/DPDP audit logs.
+            Signed-up &amp; logged-in user accounts, pseudonymous `vid` timelines, and GDPR/DPDP audit logs.
           </p>
         </div>
 
-        <button
-          onClick={fetchVisitors}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs transition-colors self-start sm:self-auto"
-        >
-          <RiRefreshLine className={`w-4 h-4 ${loading ? "animate-spin text-blue-600" : ""}`} />
-          <span>Refresh Visitors</span>
-        </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button
+              type="button"
+              onClick={() => setSubView("footprints")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                subView === "footprints"
+                  ? "bg-white text-slate-900 shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Visitor Footprints ({summary.total})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubView("accounts")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                subView === "accounts"
+                  ? "bg-white text-slate-900 shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Registered Accounts ({totalAccounts})
+            </button>
+          </div>
+
+          <button
+            onClick={fetchVisitors}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs transition-colors"
+          >
+            <RiRefreshLine className={`w-4 h-4 ${loading ? "animate-spin text-blue-600" : ""}`} />
+            <span>Refresh</span>
+          </button>
+        </div>
       </div>
+
+      {subView === "accounts" && (
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden">
+          <div className="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900">
+                Signup &amp; Login Accounts ({totalAccounts})
+              </h2>
+              <p className="text-xs text-slate-500">
+                Users who created an account or signed in via the website Auth Modal.
+              </p>
+            </div>
+            <div className="relative min-w-[220px]">
+              <RiSearchLine className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search name, email, phone..."
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-blue-500"
+              />
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                  <th className="py-3 px-4">Full Name</th>
+                  <th className="py-3 px-4">Email</th>
+                  <th className="py-3 px-4">Phone Number</th>
+                  <th className="py-3 px-4">Logins</th>
+                  <th className="py-3 px-4">Linked `vid`</th>
+                  <th className="py-3 px-4">Last Login</th>
+                  <th className="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-xs">
+                {accounts.length > 0 ? (
+                  accounts.map((acc) => (
+                    <tr key={acc.id} className="hover:bg-slate-50/80">
+                      <td className="py-3.5 px-4 font-semibold text-slate-900">{acc.name}</td>
+                      <td className="py-3.5 px-4 text-slate-700 font-mono text-[11px]">{acc.email}</td>
+                      <td className="py-3.5 px-4 text-slate-700 font-mono text-[11px]">{acc.phone}</td>
+                      <td className="py-3.5 px-4 font-mono font-bold text-blue-700">{acc.loginCount}</td>
+                      <td className="py-3.5 px-4 font-mono text-[11px] text-slate-500">
+                        {acc.vid ? `${acc.vid.slice(0, 14)}…` : "—"}
+                      </td>
+                      <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">
+                        {new Date(acc.lastLoginAt).toLocaleString()}
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteAccount(acc.id)}
+                          className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-[11px]"
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={7} className="py-12 text-center text-slate-500">
+                      {loading ? "Loading accounts..." : "No signed-up user accounts yet."}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {subView === "footprints" && (<>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -475,6 +618,7 @@ export default function VisitorsPanel() {
           </div>
         </div>
       </div>
+      </>)}
 
       {/* Slide-Over Detail Drawer */}
       {selectedVisitor && (

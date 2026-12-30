@@ -1,0 +1,334 @@
+.epic-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(9, 10, 15, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  will-change: opacity;
+  animation: epicAuthFade 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes epicAuthFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.epic-auth-modal {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: auto;
+  max-width: 94vw;
+  height: min(490px, 88dvh);
+  background: transparent;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px -16px rgba(9, 10, 15, 0.45);
+  border: none;
+  outline: none;
+  contain: layout style paint;
+  will-change: transform, opacity;
+  animation: epicAuthPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes epicAuthPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.epic-auth-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 12;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.epic-auth-close:hover {
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* RIGHT SIDE: Clean Full-Bleed Promo Poster Image (exact 1092x1441 ratio) */
+.epic-auth-visual {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(min(490px, 88dvh) * 0.7578);
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.epic-auth-poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* LEFT SIDE: Toggleable Login / Sign Up Form (locked position across modes) */
+.epic-auth-form-pane {
+  width: clamp(310px, 34vw, 380px);
+  min-height: 0;
+  padding: 20px 26px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  background: #ffffff;
+}
+
+.epic-auth-active-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 11px;
+  color: #1e3a8a;
+  flex-shrink: 0;
+}
+
+.epic-auth-active-strip button {
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.epic-auth-toggle {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 186px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.epic-auth-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.epic-auth-tab.is-active {
+  background: #090a0f;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(9, 10, 15, 0.14);
+}
+
+.epic-auth-header h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #090a0f;
+  letter-spacing: -0.02em;
+}
+
+.epic-auth-header p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.epic-auth-alert {
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.epic-auth-alert.is-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.epic-auth-alert.is-success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.epic-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.epic-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.epic-auth-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.epic-auth-field input {
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #090a0f;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.epic-auth-field input:focus {
+  border-color: #082fe6;
+  background: #ffffff;
+}
+
+.epic-auth-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.epic-auth-pass-wrap input {
+  padding-right: 54px;
+}
+
+.epic-auth-pass-toggle {
+  position: absolute;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #082fe6;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.epic-auth-submit {
+  margin-top: 4px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: #082fe6;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.epic-auth-submit:hover:not(:disabled) {
+  background: #0625b8;
+  transform: translateY(-1px);
+}
+
+.epic-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.epic-auth-switch-note {
+  margin: auto 0 0;
+  padding-top: 12px;
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+}
+
+.epic-auth-switch-note button {
+  border: none;
+  background: transparent;
+  color: #082fe6;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .epic-auth-modal {
+    flex-direction: column;
+    width: min(390px, 94vw);
+    height: auto;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .epic-auth-close {
+    color: #475569;
+  }
+
+  .epic-auth-close:hover {
+    color: #090a0f;
+  }
+
+  .epic-auth-form-pane {
+    width: 100%;
+    padding: 20px 18px 18px;
+  }
+
+  .epic-auth-visual {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1092 / 1441;
+  }
+}

@@ -179,3 +179,20 @@ model ConsentLog {
   @@index([visitorId, createdAt])
   @@index([vid, createdAt])
 }
+
+model UserAccount {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  vid          String?
+  loginCount   Int      @default(1)
+  lastLoginAt  DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([email])
+  @@index([phone])
+  @@index([lastLoginAt])
+}

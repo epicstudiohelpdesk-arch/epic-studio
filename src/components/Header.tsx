@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect, useCallback, memo, startTransition 
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
+import AuthModal, { type AuthUserSession } from "./AuthModal";
+import { identifyVisitor } from "@/lib/consent-tracker";
 
 const SearchModal = dynamic(() => import("./SearchModal"));
 const ExpertModal = dynamic(() => import("./ExpertModal"));
@@ -408,6 +410,49 @@ function Header() {
   const [featuredDivisionIndex, setFeaturedDivisionIndex] = useState<number>(0);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [expertModalOpen, setExpertModalOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUserSession | null>(null);
+
+  // Automatically detect previously signed-in user session in this browser
+  useEffect(() => {
+    let active = true;
+    try {
+      const saved = localStorage.getItem("epic_user_session");
+      if (saved) setAuthUser(JSON.parse(saved));
+    } catch {
+      // Ignore storage errors
+    }
+
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (data.authenticated && data.user) {
+          setAuthUser(data.user);
+          try {
+            localStorage.setItem("epic_user_session", JSON.stringify(data.user));
+          } catch {
+            // Ignore storage errors
+          }
+          void identifyVisitor(data.user.email, {
+            name: data.user.name,
+            email: data.user.email,
+          });
+        } else {
+          setAuthUser(null);
+          try {
+            localStorage.removeItem("epic_user_session");
+          } catch {
+            // Ignore storage errors
+          }
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileOpenTab, setMobileOpenTab] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -912,6 +957,19 @@ function Header() {
                 aria-hidden="true"
               />
             )}
+
+            {/* Login / Account Modal Button */}
+            <button
+              type="button"
+              className="join-pill"
+              onClick={() => setAuthModalOpen(true)}
+              onMouseEnter={handleNonDropdownEnter}
+              aria-label="Login or Sign Up"
+            >
+              <span className="join-pill-text">
+                {authUser ? authUser.name.split(" ")[0] : "Login"}
+              </span>
+            </button>
 
             {/* Join Us Button */}
             <Link
@@ -1609,6 +1667,22 @@ function Header() {
 
             {/* Clean Sidebar Footer */}
             <div className="mobile-menu-footer">
+              <button
+                type="button"
+                className="mobile-consult-btn"
+                style={{ marginBottom: "8px", background: "#090a0f", color: "#ffffff" }}
+                onClick={() => {
+                  closeMobileMenu();
+                  setAuthModalOpen(true);
+                }}
+              >
+                <span className="mobile-consult-title">
+                  <span>{authUser ? `Account (${authUser.name.split(" ")[0]})` : "Login / Sign Up"}</span>
+                </span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
               <Link
                 href="/contact"
                 className="mobile-consult-btn"
@@ -1692,6 +1766,17 @@ function Header() {
         <ExpertModal
           isOpen={expertModalOpen}
           onClose={() => setExpertModalOpen(false)}
+        />
+      )}
+
+      {/* Centered Login / Sign Up Split Modal */}
+      {authModalOpen && (
+        <AuthModal
+          isOpen={authModalOpen}
+          currentUser={authUser}
+          onClose={() => setAuthModalOpen(false)}
+          onAuthSuccess={(user) => setAuthUser(user)}
+          onLogout={() => setAuthUser(null)}
         />
       )}
     </>
